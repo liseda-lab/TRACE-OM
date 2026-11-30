@@ -8,9 +8,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from exact.core.entities.graph import Edge
-from exact.impl.graph_controls import graph_fingerprint, remove_hierarchy
-from exact.impl.models.graph_head import (
+from trace_om.core.entities.graph import Edge
+from trace_om.impl.graph_controls import graph_fingerprint, remove_hierarchy
+from trace_om.impl.models.graph_head import (
     HIERARCHY_PREDICATES,
     compact_graph_fingerprints,
     fit_graph_artifact,
@@ -19,7 +19,7 @@ from exact.impl.models.graph_head import (
     structural_profiles,
     verify_graph_manifests,
 )
-from exact.utils.fitted_artifacts import fingerprint
+from trace_om.utils.fitted_artifacts import fingerprint
 from tests import kind_evidence_controls_test
 
 dataset = kind_evidence_controls_test.dataset
@@ -123,10 +123,10 @@ def test_compaction_keeps_features_fits_predictions_and_full_provenance(tmp_path
 def test_each_row_stays_bounded_as_graph_grows_and_sidecars_write_once(
     tmp_path, monkeypatch, fraction
 ):
-    import exact.impl.models.graph_head as graph_head
+    import trace_om.impl.models.graph_head as graph_head
 
-    monkeypatch.setenv("EXACT_EXPERIMENT_RUNTIME", str(tmp_path / "cell/recovery-runtime.json"))
-    monkeypatch.setenv("EXACT_NUMERICAL_CACHE", "0")
+    monkeypatch.setenv("TRACE_EXPERIMENT_RUNTIME", str(tmp_path / "cell/recovery-runtime.json"))
+    monkeypatch.setenv("TRACE_NUMERICAL_CACHE", "0")
     data = _dataset(2000)
     config = {"hierarchy_removal": fraction}
     row = graph_pair_features(data, ["s0"], ["t0"], config, 17)[0]
@@ -167,8 +167,8 @@ def test_inference_explanations_use_compact_controls_with_graph_channel_off(
     from tests.kind_evidence_controls_test import SRC
     from tests.pair_adaptive_experiments_test import _scorer
 
-    monkeypatch.setenv("EXACT_EXPERIMENT_RUNTIME", str(tmp_path / "cell/recovery-runtime.json"))
-    monkeypatch.setenv("EXACT_NUMERICAL_CACHE", "0")
+    monkeypatch.setenv("TRACE_EXPERIMENT_RUNTIME", str(tmp_path / "cell/recovery-runtime.json"))
+    monkeypatch.setenv("TRACE_NUMERICAL_CACHE", "0")
     scorer = _scorer(
         request_seed=17,
         return_explanations=True,

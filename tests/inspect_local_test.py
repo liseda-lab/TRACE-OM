@@ -8,19 +8,19 @@ import pytest
 import sys
 
 pytestmark = pytest.mark.skipif(
-    sys.version_info < (3, 11), reason="Exact Explain requires Python 3.11+ SQLite limits"
+    sys.version_info < (3, 11), reason="TRACE-OM explanation interface requires Python 3.11+ SQLite limits"
 )
 
 from fastapi.testclient import TestClient
 
-from exact.runs import ExplanationStore, RunLayout, refresh_manifest
-from exact.runs.decisions import append_event, event, observe_selection, write_candidate_decisions
-from exact_inspect.app import create_app, resolve_frontend_dir
-from exact_inspect.artifacts import BundleLibrary, export_archive, validate_bundle
-from exact_inspect.cli import main
-from exact_inspect.contracts import file_hash
-from exact_inspect.service import create_prepared_app
-from exact_inspect.settings import InspectSettings
+from trace_om.runs import ExplanationStore, RunLayout, refresh_manifest
+from trace_om.runs.decisions import append_event, event, observe_selection, write_candidate_decisions
+from trace_om_inspect.app import create_app, resolve_frontend_dir
+from trace_om_inspect.artifacts import BundleLibrary, export_archive, validate_bundle
+from trace_om_inspect.cli import main
+from trace_om_inspect.contracts import file_hash
+from trace_om_inspect.service import create_prepared_app
+from trace_om_inspect.settings import InspectSettings
 
 
 @pytest.fixture
@@ -78,11 +78,11 @@ def test_preparation_trace_evidence_navigation_and_portable_import(local_bundle,
 
 
 def test_staged_score_directory_is_not_silently_imported(tmp_path):
-    from exact_inspect.contracts import DomainError
-    from exact_inspect.decisions import import_run
+    from trace_om_inspect.contracts import DomainError
+    from trace_om_inspect.decisions import import_run
 
     (tmp_path / "pairs.jsonl").write_text("{}\n")
-    with pytest.raises(DomainError, match="Expected an Exact alignment run"):
+    with pytest.raises(DomainError, match="Expected a TRACE-OM alignment run"):
         import_run(
             tmp_path,
             tmp_path / "view",
@@ -92,7 +92,7 @@ def test_staged_score_directory_is_not_silently_imported(tmp_path):
 
 
 def test_source_candidate_rank_score_is_retained():
-    from exact_inspect.decisions import _source_candidates
+    from trace_om_inspect.decisions import _source_candidates
 
     document = {
         "records": [
@@ -137,7 +137,7 @@ def test_local_pages_and_host_boundary(tmp_path):
 
 
 def test_empty_ontology_is_rejected_but_empty_run_auxiliary_is_bound(tmp_path):
-    from exact_inspect.preparation import InputBinding, OntologyBinding
+    from trace_om_inspect.preparation import InputBinding, OntologyBinding
 
     empty = tmp_path / "empty"
     empty.touch()
@@ -148,7 +148,7 @@ def test_empty_ontology_is_rejected_but_empty_run_auxiliary_is_bound(tmp_path):
 
 
 def test_unsupported_viewer_python_has_actionable_error(monkeypatch, capsys):
-    import exact_inspect.cli as cli
+    import trace_om_inspect.cli as cli
 
     monkeypatch.setattr(cli.sys, "version_info", (3, 10))
     with pytest.raises(SystemExit) as result:

@@ -3,7 +3,7 @@ import json
 import pandas as pd
 import pytest
 
-from exact.impl.models.selector.oracle_replay import (
+from trace_om.impl.models.selector.oracle_replay import (
     observed_response_oracle,
     perfect_intervention,
 )
@@ -138,7 +138,7 @@ def test_cached_observed_and_fixed_perfect_replay_never_call_hosted_roles(
 def test_benchmark_runtime_rejects_missing_or_incompatible_diagnostic_contract(
     tmp_path, monkeypatch, field, value
 ):
-    from exact.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
+    from trace_om.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
 
     frame = pd.DataFrame({"Src": ["s"], "Tgt": ["a"], "S_base": [0.8], "U": [1.0]})
     state = observed_response_oracle(

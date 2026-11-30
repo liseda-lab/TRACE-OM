@@ -6,17 +6,17 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from exact.core.entities.configs.config import ConfigModel
-from exact.impl.models.selector.nil_head import (
+from trace_om.core.entities.configs.config import ConfigModel
+from trace_om.impl.models.selector.nil_head import (
     fit_nil_artifact,
     validate_nil_application,
 )
-from exact.utils.artifact_transfer import (
+from trace_om.utils.artifact_transfer import (
     freeze_transfer_manifest,
     transfer_feature_contract,
     validate_transfer_config,
 )
-from exact.utils.provenance import dataset_signature_for_paths
+from trace_om.utils.provenance import dataset_signature_for_paths
 from tests.benchmark_nil_test import benchmark_task
 from tests.grouped_fitting_test import TinyScorer, selector, tiny_runner
 
@@ -94,7 +94,7 @@ def test_frozen_nil_transfer_preserves_probabilities_and_skips_recipient_fit(
     def forbidden(*args, **kwargs):
         raise AssertionError("Recipient fitting is forbidden")
 
-    monkeypatch.setattr("exact.impl.models.selector.nil_head._fit", forbidden)
+    monkeypatch.setattr("trace_om.impl.models.selector.nil_head._fit", forbidden)
     runner = tiny_runner(tmp_path, dataset, TinyScorer(), head)
     runner.training_candidates_file_path = tmp_path / "must-not-read.tsv"
     runner.fit_training_pool()

@@ -6,8 +6,8 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from exact.runtime import encoders as runtime
-from exact.impl.models.scorer_common import PoolingMethod, ScorerCommonMixin
+from trace_om.runtime import encoders as runtime
+from trace_om.impl.models.scorer_common import PoolingMethod, ScorerCommonMixin
 
 
 class Config:
@@ -39,15 +39,15 @@ def setup_cache(tmp_path, monkeypatch):
     real_sha = runtime.sha256_file
     model = SimpleNamespace(config=Config(), training=False)
     tokenizer = Tokenizer()
-    monkeypatch.setenv("EXACT_EMBEDDING_CACHE_DIR", str(tmp_path / "vectors"))
-    monkeypatch.delenv("EXACT_ENCODER_COMPATIBLE_SOURCE", raising=False)
-    monkeypatch.delenv("EXACT_ENCODER_COMPATIBLE_SOURCE_SHA256", raising=False)
+    monkeypatch.setenv("TRACE_EMBEDDING_CACHE_DIR", str(tmp_path / "vectors"))
+    monkeypatch.delenv("TRACE_ENCODER_COMPATIBLE_SOURCE", raising=False)
+    monkeypatch.delenv("TRACE_ENCODER_COMPATIBLE_SOURCE_SHA256", raising=False)
     monkeypatch.setattr(runtime, "sha256_file", lambda p: old_sha if p == current else real_sha(p))
     expected = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
     runtime.cached_encoder_rows(scorer(), tokenizer, model, ["a", "b"], 16, lambda _: expected)
     monkeypatch.setattr(runtime, "sha256_file", real_sha)
-    monkeypatch.setenv("EXACT_ENCODER_COMPATIBLE_SOURCE", str(previous))
-    monkeypatch.setenv("EXACT_ENCODER_COMPATIBLE_SOURCE_SHA256", old_sha)
+    monkeypatch.setenv("TRACE_ENCODER_COMPATIBLE_SOURCE", str(previous))
+    monkeypatch.setenv("TRACE_ENCODER_COMPATIBLE_SOURCE_SHA256", old_sha)
     return model, tokenizer, expected, previous
 
 
@@ -71,7 +71,7 @@ def test_other_identity_fields_never_migrate(tmp_path, monkeypatch, change):
     elif change == "precision":
         current._cache_tensor_dtype = torch.float16
     elif change == "namespace":
-        monkeypatch.setenv("EXACT_PRIMITIVE_NAMESPACE", "qualification")
+        monkeypatch.setenv("TRACE_PRIMITIVE_NAMESPACE", "qualification")
     else:
         length = 32
     calls = []
@@ -92,7 +92,7 @@ def test_incompatible_or_corrupted_rows_fail_closed(tmp_path, monkeypatch, chang
         previous.write_text(previous.read_text() + "# changed\n")
     elif change == "pooling":
         previous.write_text(previous.read_text().replace('MEAN = "mean"', 'MEAN = "other"', 1))
-        monkeypatch.setenv("EXACT_ENCODER_COMPATIBLE_SOURCE_SHA256", runtime.sha256_file(previous))
+        monkeypatch.setenv("TRACE_ENCODER_COMPATIBLE_SOURCE_SHA256", runtime.sha256_file(previous))
     else:
         import sqlite3
 

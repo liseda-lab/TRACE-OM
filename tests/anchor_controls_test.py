@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from exact.impl.trainer.anchors import (
+from trace_om.impl.trainer.anchors import (
     AnchorPreparationMixin,
     corrupt_anchors,
     predicted_anchors,
@@ -31,10 +31,10 @@ TGT = "http://example.org/mini/tgt#"
 def test_anchor_exact_policy_reaches_runtime_saved_config_and_timing_identity(
     tmp_path, monkeypatch, policy, configured_filter, expected_filter
 ):
-    import exact.core.actions.alignment as alignment
-    from exact.core.entities.configs.config import ConfigModel
-    from exact.core.entities.configs.yaml_io import load_yaml_mapping
-    from exact.utils.timing import config_fingerprint
+    import trace_om.core.actions.alignment as alignment
+    from trace_om.core.entities.configs.config import ConfigModel
+    from trace_om.core.entities.configs.yaml_io import load_yaml_mapping
+    from trace_om.utils.timing import config_fingerprint
 
     config = ConfigModel.model_validate(
         {
@@ -157,8 +157,8 @@ def test_cycle_cannot_turn_query_anchor_into_its_own_ancestor_support(monkeypatc
 def test_predicted_anchor_resume_skips_base_scoring_and_rebinds_changed_corruption(tmp_path):
     import torch
 
-    from exact.core.entities.kinds import EntityKind
-    from exact.impl.models.selector.fitting import fingerprint
+    from trace_om.core.entities.kinds import EntityKind
+    from trace_om.impl.models.selector.fitting import fingerprint
 
     blocked, scored = [False], []
 

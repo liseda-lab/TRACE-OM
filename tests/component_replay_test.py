@@ -8,10 +8,10 @@ import pandas as pd
 import pytest
 import torch
 
-from exact.runtime.numerical_cache import training_content_contract
-from exact.impl.models.component_replay import apply_judgments
-from exact.utils.fitted_artifacts import fingerprint
-from exact.utils.provenance import sha256_file
+from trace_om.runtime.numerical_cache import training_content_contract
+from trace_om.impl.models.component_replay import apply_judgments
+from trace_om.utils.fitted_artifacts import fingerprint
+from trace_om.utils.provenance import sha256_file
 from tests.numerical_cache_test import runtime
 from tests.pair_adaptive_experiments_test import _scorer, _TinyDataset
 from tests.scoring_cache_throughput_test import native_training_model
@@ -39,9 +39,9 @@ def setup_bank(tmp_path, monkeypatch):
     def save():
         path = tmp_path / "inference.json"
         path.write_text(json.dumps(payload))
-        monkeypatch.setenv("EXACT_COMPONENT_INFERENCE_JUDGMENTS", str(path))
-        monkeypatch.setenv("EXACT_COMPONENT_INFERENCE_JUDGMENTS_SHA256", sha256_file(path))
-        monkeypatch.setenv("EXACT_COMPONENT_JUDGE_MODEL", "fixture-luna")
+        monkeypatch.setenv("TRACE_COMPONENT_INFERENCE_JUDGMENTS", str(path))
+        monkeypatch.setenv("TRACE_COMPONENT_INFERENCE_JUDGMENTS_SHA256", sha256_file(path))
+        monkeypatch.setenv("TRACE_COMPONENT_JUDGE_MODEL", "fixture-luna")
 
     save()
     args = dict(
@@ -120,12 +120,12 @@ def test_train_numerical_identity_excludes_inference_bank_and_never_applies_it(
     runtime(tmp_path, monkeypatch)
     model = native_training_model(tmp_path)
     original = training_content_contract(model)
-    monkeypatch.setenv("EXACT_COMPONENT_INFERENCE_JUDGMENTS", str(tmp_path / "unneeded.json"))
-    monkeypatch.setenv("EXACT_COMPONENT_INFERENCE_JUDGMENTS_SHA256", "bank-a")
-    monkeypatch.setenv("EXACT_COMPONENT_JUDGE_MODEL", "luna")
+    monkeypatch.setenv("TRACE_COMPONENT_INFERENCE_JUDGMENTS", str(tmp_path / "unneeded.json"))
+    monkeypatch.setenv("TRACE_COMPONENT_INFERENCE_JUDGMENTS_SHA256", "bank-a")
+    monkeypatch.setenv("TRACE_COMPONENT_JUDGE_MODEL", "luna")
     assert training_content_contract(model) == original
     identity = copy.deepcopy(model.runtime_fingerprint_payload())
-    monkeypatch.setenv("EXACT_COMPONENT_INFERENCE_JUDGMENTS_SHA256", "bank-b")
+    monkeypatch.setenv("TRACE_COMPONENT_INFERENCE_JUDGMENTS_SHA256", "bank-b")
     assert training_content_contract(model) == original
     assert model.runtime_fingerprint_payload() != identity
     model._numerical_scoring_role = "train"

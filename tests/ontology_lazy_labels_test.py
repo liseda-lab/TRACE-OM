@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from exact.core.entities.ontology import OntologyGraph
-from exact.ontology import load_ontology
+from trace_om.core.entities.ontology import OntologyGraph
+from trace_om.ontology import load_ontology
 
 FIXTURE = Path(__file__).parent / "fixtures/ontologies/mini_src.owl"
 SRC = "http://example.org/mini/src#"

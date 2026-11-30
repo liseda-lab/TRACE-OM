@@ -6,12 +6,12 @@ from typing import Optional
 
 import pytest
 
-import exact.core.actions.alignment as alignment_module
-import exact.delivery.cli.data as data_cli
-from exact.core.actions.alignment import AlignmentAction, _merge_run_stats
-from exact.core.entities.configs.config import ConfigModel, DataConfig
-from exact.delivery.cli.main import main as cli_main
-from exact.tracks.provider import TaskLayout, TrackStatus, VerificationReport
+import trace_om.core.actions.alignment as alignment_module
+import trace_om.delivery.cli.data as data_cli
+from trace_om.core.actions.alignment import AlignmentAction, _merge_run_stats
+from trace_om.core.entities.configs.config import ConfigModel, DataConfig
+from trace_om.delivery.cli.main import main as cli_main
+from trace_om.tracks.provider import TaskLayout, TrackStatus, VerificationReport
 
 
 class FakeProvider:
@@ -215,7 +215,7 @@ def test_flat_alignment_cli_remains_backward_compatible(
     captured = []
 
     monkeypatch.setattr(
-        "exact.delivery.cli.align.run_alignment",
+        "trace_om.delivery.cli.align.run_alignment",
         lambda args: captured.append(args),
     )
 
@@ -234,7 +234,7 @@ def test_alignment_cli_accepts_config_only_track_inputs(
     config_path.write_text("data:\n  track: fake\n  task: demo\n", encoding="utf-8")
     captured = []
     monkeypatch.setattr(
-        "exact.delivery.cli.align.run_alignment",
+        "trace_om.delivery.cli.align.run_alignment",
         lambda args: captured.append(args),
     )
 

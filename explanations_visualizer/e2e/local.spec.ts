@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-const archive = process.env.EXACT_UI_BUNDLE;
-if (!archive) throw new Error('Set EXACT_UI_BUNDLE to a valid inspection ZIP.');
+const archive = process.env.TRACE_UI_BUNDLE;
+if (!archive) throw new Error('Set TRACE_UI_BUNDLE to a valid inspection ZIP.');
 
 test('comparison, trace, scores, evidence and browse round trip work offline', async ({ page, baseURL }) => {
   const errors: string[] = [];

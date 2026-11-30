@@ -21,10 +21,10 @@ function entityKind(value: string | null): EntityKind {
 
 // A deliberate focus is remembered for this exact package, side and ontology (21 F06). An
 // explicit URL focus always wins; the backend's entry points apply when neither exists.
-const FOCUS_KEY = "exact.browse.focus";
+const FOCUS_KEY = "trace-om.browse.focus";
 function savedFocus(key: string): { iri: string; kind: EntityKind } | null {
   try {
-    const value = JSON.parse(window.sessionStorage.getItem(key) ?? "null");
+    const value = JSON.parse(window.sessionStorage.getItem(key) ?? window.sessionStorage.getItem(key.replace(/^trace-om\./, "exact.")) ?? "null");
     return value && typeof value.iri === "string" ? { iri: value.iri, kind: entityKind(value.kind) } : null;
   } catch {
     return null;

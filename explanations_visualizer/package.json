@@ -1,5 +1,5 @@
 {
-  "name": "explanations_visualizer",
+  "name": "trace-om-explanation-interface",
   "version": "0.1.0",
   "private": true,
   "scripts": {

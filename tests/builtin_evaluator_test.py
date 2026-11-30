@@ -3,12 +3,12 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from exact.core.entities.evaluation import EvaluationRequest
-from exact.core.entities.mappings import EntityMapping, ReferenceMapping
-from exact.impl.evaluators import builtin as builtin_module
-from exact.impl.evaluators.builtin import BuiltinEvaluator
-from exact.io.sources import resolve
-from exact.io.writers import write
+from trace_om.core.entities.evaluation import EvaluationRequest
+from trace_om.core.entities.mappings import EntityMapping, ReferenceMapping
+from trace_om.impl.evaluators import builtin as builtin_module
+from trace_om.impl.evaluators.builtin import BuiltinEvaluator
+from trace_om.io.sources import resolve
+from trace_om.io.writers import write
 
 RDF_FIXTURE = Path(__file__).parent / "fixtures" / "rdf" / "mini.ttl"
 RDF_HEART = "http://example.org/rdf/Heart"

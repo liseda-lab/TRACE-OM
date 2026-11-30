@@ -5,8 +5,8 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from exact.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
-from exact.impl.models.selector.fusion_fitting import (
+from trace_om.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
+from trace_om.impl.models.selector.fusion_fitting import (
     fusion_scores,
     validate_neutral_fusion,
 )

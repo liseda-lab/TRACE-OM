@@ -10,7 +10,9 @@ export type Theme = "system" | "light" | "dark";
 
 function read(key: string): string | null {
   try {
-    return window.localStorage.getItem(key);
+    const current = window.localStorage.getItem(key);
+    if (current !== null || !key.startsWith("trace-om.")) return current;
+    return window.localStorage.getItem("exact." + key.slice("trace-om.".length));
   } catch {
     return null;
   }
@@ -36,7 +38,7 @@ function applyTheme(theme: Theme) {
 export function useTextScale(): [number, (next: number) => void] {
   const [scale, setScale] = useState(1);
   useEffect(() => {
-    const stored = Number(read("exact.textScale"));
+    const stored = Number(read("trace-om.textScale"));
     const initial = TEXT_SCALES.includes(stored as (typeof TEXT_SCALES)[number]) ? stored : 1;
     setScale(initial);
     applyScale(initial);
@@ -44,7 +46,7 @@ export function useTextScale(): [number, (next: number) => void] {
   const update = useCallback((next: number) => {
     setScale(next);
     applyScale(next);
-    write("exact.textScale", String(next));
+    write("trace-om.textScale", String(next));
   }, []);
   return [scale, update];
 }
@@ -52,7 +54,7 @@ export function useTextScale(): [number, (next: number) => void] {
 export function useTheme(): [Theme, (next: Theme) => void] {
   const [theme, setTheme] = useState<Theme>("system");
   useEffect(() => {
-    const stored = read("exact.theme");
+    const stored = read("trace-om.theme");
     const initial: Theme = stored === "light" || stored === "dark" ? stored : "system";
     setTheme(initial);
     applyTheme(initial);
@@ -60,7 +62,7 @@ export function useTheme(): [Theme, (next: Theme) => void] {
   const update = useCallback((next: Theme) => {
     setTheme(next);
     applyTheme(next);
-    write("exact.theme", next);
+    write("trace-om.theme", next);
   }, []);
   return [theme, update];
 }

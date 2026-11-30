@@ -3,8 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from exact.delivery.cli.run import main
-from exact.runs import ExplanationStore, RunLayout, RunManifest, refresh_manifest
+from trace_om.delivery.cli.run import main
+from trace_om.runs import ExplanationStore, RunLayout, RunManifest, refresh_manifest
 
 
 def _make_run(tmp_path: Path) -> tuple[RunLayout, Path, Path]:

@@ -9,14 +9,14 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from exact.runtime.numerical_cache import training_content_contract
-from exact.impl.trainer.study_training import (
+from trace_om.runtime.numerical_cache import training_content_contract
+from trace_om.impl.trainer.study_training import (
     export_component_training,
     load_train_judgments,
     prepare_native_features,
     replay_train_judgments,
 )
-from exact.utils.provenance import sha256_file
+from trace_om.utils.provenance import sha256_file
 from tests.fitting_storage_retention_test import runner_at
 from tests.numerical_cache_test import runtime
 from tests.scoring_cache_throughput_test import native_training_model
@@ -41,7 +41,7 @@ def test_native_feature_reuse_preserves_objects_metadata_and_invalidates_evidenc
     tmp_path, monkeypatch
 ):
     runtime(tmp_path, monkeypatch)
-    monkeypatch.setenv("EXACT_COMPONENT_FEATURE_CACHE", "1")
+    monkeypatch.setenv("TRACE_COMPONENT_FEATURE_CACHE", "1")
     model, first = feature_view(tmp_path)
     contract = training_content_contract(model)
     cold = prepare_native_features(first, contract)
@@ -67,7 +67,7 @@ def test_native_feature_reuse_preserves_objects_metadata_and_invalidates_evidenc
 
 def test_native_feature_storage_bound_corruption_and_errors(tmp_path, monkeypatch):
     runtime(tmp_path, monkeypatch)
-    monkeypatch.setenv("EXACT_COMPONENT_FEATURE_CACHE", "1")
+    monkeypatch.setenv("TRACE_COMPONENT_FEATURE_CACHE", "1")
     model, first = feature_view(tmp_path)
     contract = training_content_contract(model)
     cold = prepare_native_features(first, contract)
@@ -76,7 +76,7 @@ def test_native_feature_storage_bound_corruption_and_errors(tmp_path, monkeypatc
     _, second = feature_view(tmp_path)
     pd.testing.assert_frame_equal(cold, prepare_native_features(second, contract))
     assert second._training_feature_cache_report["entity_misses"] == 2
-    monkeypatch.setenv("EXACT_NUMERICAL_CACHE_MAX_BYTES", "0")
+    monkeypatch.setenv("TRACE_NUMERICAL_CACHE_MAX_BYTES", "0")
     for _ in range(2):
         _, view = feature_view(tmp_path)
         prepare_native_features(view, {**contract, "namespace": "bounded"})
@@ -93,7 +93,7 @@ def test_native_feature_storage_bound_corruption_and_errors(tmp_path, monkeypatc
 
 def test_feature_cache_concurrent_publication_keeps_one_valid_payload(tmp_path, monkeypatch):
     runtime(tmp_path, monkeypatch)
-    monkeypatch.setenv("EXACT_COMPONENT_FEATURE_CACHE", "1")
+    monkeypatch.setenv("TRACE_COMPONENT_FEATURE_CACHE", "1")
     model, _ = feature_view(tmp_path)
     contract = training_content_contract(model)
 
@@ -154,8 +154,8 @@ def bank_fixture(tmp_path, monkeypatch, *, runner=None):
     def save(value=payload):
         path = tmp_path / "bank.json"
         path.write_text(json.dumps(value))
-        monkeypatch.setenv("EXACT_COMPONENT_TRAIN_JUDGMENTS", str(path))
-        monkeypatch.setenv("EXACT_COMPONENT_TRAIN_JUDGMENTS_SHA256", sha256_file(path))
+        monkeypatch.setenv("TRACE_COMPONENT_TRAIN_JUDGMENTS", str(path))
+        monkeypatch.setenv("TRACE_COMPONENT_TRAIN_JUDGMENTS_SHA256", sha256_file(path))
 
     def load():
         return load_train_judgments(
@@ -192,7 +192,7 @@ def test_train_bank_rejects_stale_incomplete_or_leaky_predictions(tmp_path, monk
     _, payload, save, load = bank_fixture(tmp_path, monkeypatch)
     assert load()["source_ids"] == payload["source_ids"]
     if mutation == "checksum":
-        monkeypatch.setenv("EXACT_COMPONENT_TRAIN_JUDGMENTS_SHA256", "bad")
+        monkeypatch.setenv("TRACE_COMPONENT_TRAIN_JUDGMENTS_SHA256", "bad")
     else:
         if mutation == "model":
             payload["model_id"] = "another-model"
@@ -263,9 +263,9 @@ def test_offline_replay_binds_intended_hosted_model_without_enabling_calls(tmp_p
     runner, _, _, load = bank_fixture(tmp_path, monkeypatch)
     runner.model.llm_model_name = "legacy-local-default"
     runner.model.use_llm = False
-    monkeypatch.setenv("EXACT_COMPONENT_JUDGE_MODEL", "fixture-luna")
+    monkeypatch.setenv("TRACE_COMPONENT_JUDGE_MODEL", "fixture-luna")
     assert load()["model_id"] == "fixture-luna"
-    monkeypatch.setenv("EXACT_COMPONENT_JUDGE_MODEL", "different-hosted-model")
+    monkeypatch.setenv("TRACE_COMPONENT_JUDGE_MODEL", "different-hosted-model")
     with pytest.raises(ValueError, match="model mismatch"):
         load()
 
@@ -317,7 +317,7 @@ def test_native_train_packets_are_score_blind_and_invalidate_older_aggregates(
             ]
             return result
 
-    monkeypatch.setenv("EXACT_COMPONENT_TRAIN_FACTS", "1")
+    monkeypatch.setenv("TRACE_COMPONENT_TRAIN_FACTS", "1")
     scorer = WithFacts()
     runner_at(tmp_path, scorer).fit_training_pool(batch_size=5)
     assert scorer.calls
@@ -340,7 +340,7 @@ def test_export_preserves_current_judgments_and_shares_identical_compact_payload
 
     runner, payload, _, load = bank_fixture(tmp_path, monkeypatch)
     runtime(tmp_path, monkeypatch)
-    monkeypatch.setenv("EXACT_COMPONENT_EXPORT_TRAIN", "1")
+    monkeypatch.setenv("TRACE_COMPONENT_EXPORT_TRAIN", "1")
     runner.fit_training_pool(batch_size=5)
     receipt = json.loads((tmp_path / "component_training.json").read_text())
     assert sha256_file(Path(receipt["aggregate_uri"])) == receipt["sha256"]
@@ -370,8 +370,8 @@ def test_export_preserves_current_judgments_and_shares_identical_compact_payload
 def test_export_storage_limit_preserves_progress_without_publishing_partial_receipts(
     tmp_path, monkeypatch
 ):
-    monkeypatch.setenv("EXACT_COMPONENT_EXPORT_TRAIN", "1")
-    monkeypatch.setenv("EXACT_COMPONENT_TRAIN_MAX_BYTES", "1")
+    monkeypatch.setenv("TRACE_COMPONENT_EXPORT_TRAIN", "1")
+    monkeypatch.setenv("TRACE_COMPONENT_TRAIN_MAX_BYTES", "1")
     with pytest.raises(OSError, match="storage allowance"):
         runner_at(tmp_path).fit_training_pool(batch_size=5)
     assert list(tmp_path.glob("fitting/*/training_scores.json"))
@@ -391,8 +391,8 @@ def test_cached_constant_policy_is_independent_of_live_routing(tmp_path, monkeyp
 def test_original_query_mode_exports_train_without_fitting_native_union_selector(
     tmp_path, monkeypatch
 ):
-    monkeypatch.setenv("EXACT_COMPONENT_EXPORT_TRAIN", "1")
-    monkeypatch.setenv("EXACT_COMPONENT_LOCAL_QUERY_RANK", "1")
+    monkeypatch.setenv("TRACE_COMPONENT_EXPORT_TRAIN", "1")
+    monkeypatch.setenv("TRACE_COMPONENT_LOCAL_QUERY_RANK", "1")
     runner = runner_at(tmp_path)
     selector = runner.models[1]
     selector.enabled = False
@@ -406,7 +406,7 @@ def test_original_query_mode_exports_train_without_fitting_native_union_selector
 
 
 def test_export_reports_actual_native_fold_membership(tmp_path, monkeypatch):
-    monkeypatch.setenv("EXACT_COMPONENT_EXPORT_TRAIN", "1")
+    monkeypatch.setenv("TRACE_COMPONENT_EXPORT_TRAIN", "1")
     runner = runner_at(tmp_path)
     runner.fit_training_pool(batch_size=5)
     report = json.loads((tmp_path / "component-fit-folds.json").read_text())

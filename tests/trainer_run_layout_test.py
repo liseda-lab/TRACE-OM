@@ -6,11 +6,11 @@ import pandas as pd
 import pytest
 import torch
 
-from exact.core.contracts.model import IModel
-from exact.core.entities.mappings import EntityMapping
-from exact.impl.trainer import SemanticAlignmentRunner
-from exact.io.sources.csv_kg import CsvKgSource
-from exact.runs import ExplanationStore
+from trace_om.core.contracts.model import IModel
+from trace_om.core.entities.mappings import EntityMapping
+from trace_om.impl.trainer import SemanticAlignmentRunner
+from trace_om.io.sources.csv_kg import CsvKgSource
+from trace_om.runs import ExplanationStore
 
 KG_FIXTURE = Path(__file__).parent / "fixtures" / "kg_csv"
 KG_BASE = "http://example.org/kg/"
@@ -200,7 +200,7 @@ def test_semantic_abstention_rejects_mapping_across_all_output_surfaces(
         return typed
 
     monkeypatch.setattr(
-        "exact.core.contracts.trainer.type_alignment_relations",
+        "trace_om.core.contracts.trainer.type_alignment_relations",
         fake_relation_typer,
     )
     paths = runner.save_results(
@@ -305,7 +305,7 @@ def test_trainer_forwards_semantic_relation_configuration_and_anchors(
         return typed
 
     monkeypatch.setattr(
-        "exact.core.contracts.trainer.type_alignment_relations",
+        "trace_om.core.contracts.trainer.type_alignment_relations",
         fake_relation_typer,
     )
     runner.save_results(

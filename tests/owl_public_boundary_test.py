@@ -1,4 +1,4 @@
-"""Static guardrails for Exact's public shared-OWL dependency boundary."""
+"""Static guardrails for TRACE-OM's public shared-OWL dependency boundary."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "exact"
+SOURCE = ROOT / "trace_om"
 FORBIDDEN_PREFIXES = (
     "pyowl_core._native",
     "pyowl_core.backends",

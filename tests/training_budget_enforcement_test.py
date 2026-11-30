@@ -7,8 +7,8 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from exact.impl.models.selector.fitting import fingerprint
-from exact.impl.trainer.fitting import _validate_budgeted_selector_fit
+from trace_om.impl.models.selector.fitting import fingerprint
+from trace_om.impl.trainer.fitting import _validate_budgeted_selector_fit
 from tests.grouped_fitting_test import (
     TinyDataset,
     TinyScorer,

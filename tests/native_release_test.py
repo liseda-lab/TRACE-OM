@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from exact.native.evidence import distinctive, recompute_retrieval
-from exact.native.score import primary_classes
+from trace_om.native.evidence import distinctive, recompute_retrieval
+from trace_om.native.score import primary_classes
 
 
 def test_primary_scope_excludes_context_deprecated_and_disabled(tmp_path):
@@ -52,7 +52,7 @@ def offline_native(tmp_path, monkeypatch):
     monkeypatch.setenv('TOKENIZERS_PARALLELISM', 'false')
     import torch
     from transformers import BertConfig, BertModel, BertTokenizerFast
-    from exact.core.entities.configs.config import ConfigModel
+    from trace_om.core.entities.configs.config import ConfigModel
     torch.set_num_threads(1)
     torch.manual_seed(7)
     model_dir = tmp_path / 'encoder'
@@ -92,9 +92,9 @@ def offline_native(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize('mode', ['local', 'global'])
 def test_real_offline_native_cli_and_decision_plan(offline_native, mode):
-    from exact.delivery.cli.score import main
-    from exact.decisions.pipeline import prepare
-    from exact.acceptance.features import RAW
+    from trace_om.delivery.cli.score import main
+    from trace_om.decisions.pipeline import prepare
+    from trace_om.acceptance.features import RAW
     f=offline_native; output=f['root']/mode
     argv=['--source',str(f['source']),'--target',str(f['target']),'--config',str(f['config']),
           '--output',str(output),'--mode',mode,'--device','cpu','--sources-per-shard','1']
@@ -125,8 +125,8 @@ def test_real_offline_native_cli_and_decision_plan(offline_native, mode):
     assert main(argv)==0 and (output/'pairs.jsonl').read_bytes()==before
     # The scored native artifact must be directly consumable downstream.
     if mode == 'global':
-        from exact.decisions.pipeline import run as decide, apply as fuse
-        from exact.delivery.cli.acceptance import main as acceptance
+        from trace_om.decisions.pipeline import run as decide, apply as fuse
+        from trace_om.delivery.cli.acceptance import main as acceptance
         class OfflineDecisions:
             def predict(self, payload):
                 return {'probability': .8, 'local_model_call_attempted': True}
@@ -144,7 +144,7 @@ def test_real_offline_native_cli_and_decision_plan(offline_native, mode):
 
 
 def test_native_checkpoint_rejects_changed_local_encoder_weights(offline_native):
-    from exact.delivery.cli.score import main
+    from trace_om.delivery.cli.score import main
     from transformers import BertModel
     import torch
     f = offline_native
@@ -160,7 +160,7 @@ def test_native_checkpoint_rejects_changed_local_encoder_weights(offline_native)
 
 
 def test_owned_scope_does_not_change_original_pair_primitives(offline_native):
-    from exact.delivery.cli.score import main
+    from trace_om.delivery.cli.score import main
     f = offline_native
     config = json.loads(f['config'].read_text())
     config['candidates']['top_k'] = 4  # Include the context target before ownership filtering.
@@ -181,7 +181,7 @@ def test_owned_scope_does_not_change_original_pair_primitives(offline_native):
 
 
 def test_rank_publication_rejects_changed_candidate_multiplicity(tmp_path):
-    from exact.delivery.cli.rank import write_rankings
+    from trace_om.delivery.cli.rank import write_rankings
     queries = [dict(qid=0, source='s', candidates=['a','a','b'])]
     result = {'queries':[dict(qid=0, source='s', candidates=[dict(target=t) for t in ['a','b','b']])]}
     with pytest.raises(ValueError, match='membership|permutation|multiplicity'):
@@ -198,10 +198,10 @@ def _write_local_evaluation(path, rows, *, labelled=False):
 
 
 def test_public_rankings_evaluate_without_gold_or_query_collapse(tmp_path):
-    from exact.delivery.cli.eval import main
-    from exact.core.entities.evaluation import EvaluationRequest
-    from exact.impl.evaluators.bioml import _UpstreamBioMLApi
-    from exact.utils.provenance import sha256_file
+    from trace_om.delivery.cli.eval import main
+    from trace_om.core.entities.evaluation import EvaluationRequest
+    from trace_om.impl.evaluators.bioml import _UpstreamBioMLApi
+    from trace_om.utils.provenance import sha256_file
     ranked, refs, output = tmp_path/'rankings.tsv', tmp_path/'test.cands.tsv', tmp_path/'eval'
     _write_local_evaluation(ranked, [('same', "['b', 'a']"), ('same', "['b', 'c']")])
     _write_local_evaluation(refs, [('same', 'b', "['a', 'b']"),
@@ -227,9 +227,9 @@ def test_public_rankings_evaluate_without_gold_or_query_collapse(tmp_path):
     ([('s', "('a', 'a', 'b')")], 'list'),
 ])
 def test_public_ranking_evaluation_rejects_changed_queries(tmp_path, rows, message):
-    from exact.utils.eval import MetricUtils
-    from exact.core.entities.evaluation import EvaluationRequest
-    from exact.impl.evaluators.bioml import _UpstreamBioMLApi
+    from trace_om.utils.eval import MetricUtils
+    from trace_om.core.entities.evaluation import EvaluationRequest
+    from trace_om.impl.evaluators.bioml import _UpstreamBioMLApi
     ranked, refs = tmp_path/'rankings.tsv', tmp_path/'test.cands.tsv'
     _write_local_evaluation(ranked, rows)
     _write_local_evaluation(refs, [('s', 'a', "['a', 'a', 'b']")], labelled=True)
@@ -241,7 +241,7 @@ def test_public_ranking_evaluation_rejects_changed_queries(tmp_path, rows, messa
 
 
 def test_public_ranking_evaluation_keeps_missing_and_empty_reference_queries(tmp_path):
-    from exact.impl.evaluators.builtin import BuiltinEvaluator
+    from trace_om.impl.evaluators.builtin import BuiltinEvaluator
     ranked, refs = tmp_path/'rankings.tsv', tmp_path/'test.cands.tsv'
     _write_local_evaluation(ranked, [('s', "['a', 'a', 'b']"), ('empty', '[]')])
     _write_local_evaluation(refs, [('s', 'b', "['b', 'a', 'a']"),

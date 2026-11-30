@@ -1,4 +1,4 @@
-from exact.utils.candidate_generation import (
+from trace_om.utils.candidate_generation import (
     candidate_annotation_priority,
     candidate_token_key,
     lexical_candidate_pair_scores,

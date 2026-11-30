@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from exact.core.entities.configs.config import ConfigModel
+from trace_om.core.entities.configs.config import ConfigModel
 
 
 def test_load_config_preserves_default_model_params_on_partial_override(tmp_path: Path):

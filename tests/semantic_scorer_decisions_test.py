@@ -9,13 +9,13 @@ import httpx
 import pytest
 import torch
 
-from exact.impl.models import semantic_decisions
-from exact.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
-from exact.impl.models.semantic_scorer import SemanticScorer
-from exact.llm import prompt_budget as budget
-from exact.llm import spending_admission as admission
-from exact.llm.decisions import DecisionsClient, EQUIVALENCE_INSTRUCTIONS, pair_evidence
-from exact.llm.ledger import RequestLedger
+from trace_om.impl.models import semantic_decisions
+from trace_om.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
+from trace_om.impl.models.semantic_scorer import SemanticScorer
+from trace_om.llm import prompt_budget as budget
+from trace_om.llm import spending_admission as admission
+from trace_om.llm.decisions import DecisionsClient, EQUIVALENCE_INSTRUCTIONS, pair_evidence
+from trace_om.llm.ledger import RequestLedger
 from tests.hosted_spending_admission_test import install
 from tests.llm_prompt_budget_test import Tokenizer, policy
 
@@ -56,12 +56,12 @@ def forbidden(*args, **kwargs):
 @pytest.fixture
 def guarded(tmp_path, monkeypatch):
     for name in (
-        "EXACT_EXPERIMENT_MODE", "EXACT_HOSTED_CACHE_ONLY", "OPENROUTER_API_KEY",
-        "EXACT_OPENROUTER_REQUEST_CAP", "EXACT_OPENROUTER_TOKEN_CAP",
-        "EXACT_OPENROUTER_RETRY_UNKNOWN",
+        "TRACE_EXPERIMENT_MODE", "TRACE_HOSTED_CACHE_ONLY", "OPENROUTER_API_KEY",
+        "TRACE_OPENROUTER_REQUEST_CAP", "TRACE_OPENROUTER_TOKEN_CAP",
+        "TRACE_OPENROUTER_RETRY_UNKNOWN",
     ):
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setenv("EXACT_OPENROUTER_LEDGER_DIR", str(tmp_path / "ledger"))
+    monkeypatch.setenv("TRACE_OPENROUTER_LEDGER_DIR", str(tmp_path / "ledger"))
     install(tmp_path, monkeypatch)
     policy(tmp_path, monkeypatch)
     monkeypatch.setattr(budget, "_load_tokenizer", lambda *_: Tokenizer())
@@ -152,7 +152,7 @@ def test_cached_replay_without_credentials_or_new_spending(guarded, monkeypatch)
     scorer, state = guarded
     original = invoke(scorer)
     original_accounting = admission.admission_snapshot()
-    monkeypatch.setenv("EXACT_HOSTED_CACHE_ONLY", "1")
+    monkeypatch.setenv("TRACE_HOSTED_CACHE_ONLY", "1")
     monkeypatch.setattr(scorer._llm_router.hosted, "resolve_api_key", forbidden)
     observations = []
     assert torch.equal(invoke(scorer, observations=observations), original)
@@ -235,7 +235,7 @@ def test_invalid_runtime_inputs_fail_before_requests(guarded, monkeypatch, failu
     elif failure == "rationale":
         scorer.generate_llm_rationales = True
     else:
-        monkeypatch.delenv("EXACT_OPENROUTER_LEDGER_DIR")
+        monkeypatch.delenv("TRACE_OPENROUTER_LEDGER_DIR")
     with pytest.raises(ValueError):
         scorer.llm_yesno_probs_batched(source, targets, ["facts"], summaries, prompt_suffixes=suffixes)
     assert state["calls"] == [] and state["clients"] == []

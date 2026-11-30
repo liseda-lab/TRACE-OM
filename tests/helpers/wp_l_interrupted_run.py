@@ -11,9 +11,9 @@ from typing import Any
 
 import torch
 
-from exact.core.contracts.model import IModel
-from exact.impl.trainer import SemanticAlignmentRunner
-from exact.runs import finalize_artifacts
+from trace_om.core.contracts.model import IModel
+from trace_om.impl.trainer import SemanticAlignmentRunner
+from trace_om.runs import finalize_artifacts
 
 CRASH_EXIT_CODE = 86
 

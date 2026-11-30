@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from exact.runtime.numerical_cache import (
+from trace_om.runtime.numerical_cache import (
     NumericalCache,
     cached_numerical,
     shared_training_scores,
@@ -31,7 +31,7 @@ def runtime(tmp_path, monkeypatch, **changes):
     identity.update(changes)
     path = tmp_path / f"runtime-{len(list(tmp_path.glob('runtime*')))}.json"
     path.write_text(json.dumps({"root": str(tmp_path), "identity": identity}))
-    monkeypatch.setenv("EXACT_EXPERIMENT_RUNTIME", str(path))
+    monkeypatch.setenv("TRACE_EXPERIMENT_RUNTIME", str(path))
     return identity
 
 
@@ -130,7 +130,7 @@ def test_corrupt_entries_and_storage_limit_recompute_without_suppressing_real_er
     model._numerical_cache.connection.commit()
     actual = Probe().forward(torch.tensor([0.2]))
     assert torch.equal(actual["score"], expected)
-    monkeypatch.setenv("EXACT_NUMERICAL_CACHE_MAX_BYTES", "0")
+    monkeypatch.setenv("TRACE_NUMERICAL_CACHE_MAX_BYTES", "0")
     bounded = Probe(tau=0.123)
     first = bounded.forward(torch.tensor([0.4]))
     bounded.forward(torch.tensor([0.4]))
@@ -222,7 +222,7 @@ def test_shared_root_reuses_outputs_across_run_roots_but_not_changed_training_ro
     tmp_path, monkeypatch
 ):
     shared = tmp_path / "hot-cache"
-    monkeypatch.setenv("EXACT_NUMERICAL_CACHE_ROOT", str(shared))
+    monkeypatch.setenv("TRACE_NUMERICAL_CACHE_ROOT", str(shared))
     first_root, second_root = tmp_path / "first", tmp_path / "second"
     first_root.mkdir()
     second_root.mkdir()

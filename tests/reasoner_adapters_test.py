@@ -5,10 +5,10 @@ from types import SimpleNamespace
 import pyowl_core
 import pytest
 
-import exact.ontology.reasoning as reasoning_module
-import exact.ontology.versions as versions_module
-from exact.ontology import load_ontology
-from exact.ontology.reasoning import (
+import trace_om.ontology.reasoning as reasoning_module
+import trace_om.ontology.versions as versions_module
+from trace_om.ontology import load_ontology
+from trace_om.ontology.reasoning import (
     AssertedHierarchyReasoner,
     ElkHierarchyReasoner,
     HermitHierarchyReasoner,
@@ -451,7 +451,7 @@ def test_compile_work_allowance_rejects_invalid_values(allowance):
 
 
 def test_compile_resource_settings_are_explicit_and_native_hermit_only():
-    from exact.ontology.reasoning import (
+    from trace_om.ontology.reasoning import (
         reasoner_cache_identity,
         require_native_reasoner_support,
     )

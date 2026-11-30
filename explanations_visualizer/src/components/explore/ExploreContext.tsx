@@ -49,7 +49,7 @@ export function ExploreProvider({ children }: { children: React.ReactNode }) {
       try {
         health = await getJson<Health>("/api/v1/health");
       } catch (error) {
-        if (!cancelled) setState((prev) => ({ ...prev, phase: "unreachable", error: "The Exact service is not responding." }));
+        if (!cancelled) setState((prev) => ({ ...prev, phase: "unreachable", error: "The TRACE-OM service is not responding." }));
         return;
       }
       if (health.status !== "available") {

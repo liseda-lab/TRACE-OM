@@ -5,7 +5,7 @@ export const INTERPRETATION_TEXT: Record<string, string> = {
   asserted: "Asserted in the ontology",
   structurally_derived: "Structurally derived from an asserted axiom",
   reasoner_inferred: "Inferred by a reasoner",
-  projected: "Projected by Exact from an original fact",
+  projected: "Projected by TRACE-OM from an original fact",
   matcher_comparison: "Recorded matcher comparison",
 };
 

@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from exact.core.entities.evaluation import EvaluationRequest
-from exact.impl.evaluators.bioml import BioMLEvaluator
-from exact.ontology import load_ontology
+from trace_om.core.entities.evaluation import EvaluationRequest
+from trace_om.impl.evaluators.bioml import BioMLEvaluator
+from trace_om.ontology import load_ontology
 
 pytestmark = pytest.mark.requires_data
 

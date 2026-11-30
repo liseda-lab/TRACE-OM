@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from exact.core.actions.alignment import _materialize_evaluation_reference
+from trace_om.core.actions.alignment import _materialize_evaluation_reference
 
 
 def test_candidate_reference_materializes_equivalence_and_kinds(tmp_path: Path) -> None:
@@ -70,9 +70,9 @@ def test_typed_reference_preserves_explicit_relation(tmp_path: Path) -> None:
 
 
 def test_official_four_column_reference_survives_dataset_and_action_materialization(tmp_path):
-    from exact.core.actions.evaluation import run_evaluation
-    from exact.core.entities.kinds import EntityKind
-    from exact.impl.datasets.base import BaseAlignmentDataset
+    from trace_om.core.actions.evaluation import run_evaluation
+    from trace_om.core.entities.kinds import EntityKind
+    from trace_om.impl.datasets.base import BaseAlignmentDataset
 
     class Dataset(BaseAlignmentDataset):
         def log_sanity_examples(self, *args, **kwargs):
@@ -110,7 +110,7 @@ def test_official_four_column_reference_survives_dataset_and_action_materializat
 
 
 def test_stripped_local_pool_gets_reporting_gold_only_after_scoring(tmp_path):
-    from exact.core.actions.evaluation import (
+    from trace_om.core.actions.evaluation import (
         materialize_local_ranking_inputs,
         run_evaluation,
     )
@@ -141,7 +141,7 @@ def test_stripped_local_pool_gets_reporting_gold_only_after_scoring(tmp_path):
 def test_local_reporting_join_keeps_all_positives_and_empty_candidate_groups(tmp_path):
     import ast
 
-    from exact.core.actions.evaluation import (
+    from trace_om.core.actions.evaluation import (
         materialize_local_ranking_inputs,
         run_evaluation,
     )
@@ -171,9 +171,9 @@ def test_local_reporting_join_keeps_all_positives_and_empty_candidate_groups(tmp
 def test_cache_hit_attaches_and_scopes_reporting_reference_before_training(
     tmp_path, label_semantics
 ):
-    from exact.core.actions.alignment import _run_alignment_session
-    from exact.core.entities.configs.config import ConfigModel
-    from exact.utils.timing import TimingLedger
+    from trace_om.core.actions.alignment import _run_alignment_session
+    from trace_om.core.entities.configs.config import ConfigModel
+    from trace_om.utils.timing import TimingLedger
 
     fixtures = Path(__file__).parent / "fixtures" / "ontologies"
     source, target = "http://example.org/mini/src#", "http://example.org/mini/tgt#"

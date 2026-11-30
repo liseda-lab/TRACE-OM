@@ -5,10 +5,10 @@ import pandas as pd
 import pytest
 import torch
 
-from exact.impl.models.selector import CandidateSetSelector
-from exact.impl.models.selector.listwise_llm import build_listwise_call_plan
-from exact.impl.models.semantic_llm import SemanticLLMMixin
-from exact.impl.trainer.fitting import source_batches
+from trace_om.impl.models.selector import CandidateSetSelector
+from trace_om.impl.models.selector.listwise_llm import build_listwise_call_plan
+from trace_om.impl.models.semantic_llm import SemanticLLMMixin
+from trace_om.impl.trainer.fitting import source_batches
 
 
 def selector(mode="current_listwise", model="current_linear"):
@@ -220,7 +220,7 @@ def test_primary_listwise_single_call_and_singleton():
 
 
 def test_fusion_fit_neutral_identity_and_grouped_export(tmp_path):
-    from exact.impl.models.selector.fusion_fitting import (
+    from trace_om.impl.models.selector.fusion_fitting import (
         fit_fusion_artifact,
         fusion_scores,
     )
@@ -334,7 +334,7 @@ class TinyScorer:
 
 
 def tiny_runner(tmp_path, dataset, model, head):
-    from exact.impl.trainer.fitting import TrainingPoolMixin
+    from trace_om.impl.trainer.fitting import TrainingPoolMixin
 
     class Runner(TrainingPoolMixin):
         def _json_safe_value(self, value):
@@ -396,7 +396,7 @@ def test_population_first_pass_freezes_budget_without_gold_or_llm(tmp_path):
 
 
 def test_bounded_evidence_acquisition_only_fetches_frozen_entities():
-    from exact.impl.models.selector.evidence_acquisition import acquire_plan_evidence
+    from trace_om.impl.models.selector.evidence_acquisition import acquire_plan_evidence
 
     plan = build_listwise_call_plan(
         source_iri="s",
@@ -448,7 +448,7 @@ def test_source_first_changes_ranking_before_frozen_acceptance():
 
 
 def test_nested_label_budgets_and_reference_safe_active_selection():
-    from exact.impl.models.selector.label_budget import select_label_budget
+    from trace_om.impl.models.selector.label_budget import select_label_budget
 
     frame = training_rows()
     reference = {(f"s{i}", f"t{i}-0") for i in range(9)}
@@ -469,8 +469,8 @@ def test_nested_label_budgets_and_reference_safe_active_selection():
 
 
 def test_frozen_count_policy_requires_supported_development_crossover(tmp_path):
-    from exact.core.entities.configs.experimental import SupervisionConfig
-    from exact.impl.models.selector.label_budget import fit_count_policy
+    from trace_om.core.entities.configs.experimental import SupervisionConfig
+    from trace_om.impl.models.selector.label_budget import fit_count_policy
 
     binding = {"dataset_signature": "fixture-v1"}
     policy = tmp_path / "policy.json"
@@ -516,7 +516,7 @@ def test_frozen_count_policy_requires_supported_development_crossover(tmp_path):
 
 
 def test_incomplete_reference_does_not_create_negative_labels(tmp_path):
-    from exact.impl.models.selector.fitting import safe_training_labels
+    from trace_om.impl.models.selector.fitting import safe_training_labels
 
     frame = pd.DataFrame(
         {
@@ -555,7 +555,7 @@ class LearningFixture(HostedFixture):
         return SimpleNamespace(encode=lambda text, **kwargs: list(text.encode("utf-8")))
 
     def __init__(self, *, student="off", teacher="gold_teacher", gate="analytic", exemplars="off"):
-        from exact.core.entities.configs.experimental import LLMExperimentConfig
+        from trace_om.core.entities.configs.experimental import LLMExperimentConfig
 
         payload = {
             "id": "response",
@@ -625,7 +625,7 @@ def learning_frame():
 
 
 def test_gold_and_distilled_students_share_architecture_and_grouped_folds(tmp_path):
-    from exact.impl.models.selector.llm_learning import (
+    from trace_om.impl.models.selector.llm_learning import (
         fit_llm_artifacts,
         validate_learning_binding,
     )
@@ -683,7 +683,7 @@ def test_gold_and_distilled_students_share_architecture_and_grouped_folds(tmp_pa
 
 
 def test_exemplars_are_train_only_bounded_and_bound_to_teacher(tmp_path):
-    from exact.impl.models.selector.llm_learning import (
+    from trace_om.impl.models.selector.llm_learning import (
         exemplar_prompt,
         fit_llm_artifacts,
     )
@@ -722,7 +722,7 @@ def test_exemplars_are_train_only_bounded_and_bound_to_teacher(tmp_path):
 
 
 def test_benefit_router_requires_complete_outcomes_and_actual_call_cost(tmp_path):
-    from exact.impl.models.selector.llm_learning import fit_llm_artifacts
+    from trace_om.impl.models.selector.llm_learning import fit_llm_artifacts
 
     model = LearningFixture(gate="learned")
     application = {
@@ -771,7 +771,7 @@ def test_runnerup_acceptance_never_makes_alternative_positive_negative():
 
 
 def test_benefit_router_confirmed_pool_labels_fail_before_calls_when_incomplete(tmp_path):
-    from exact.impl.models.selector.llm_learning import fit_llm_artifacts
+    from trace_om.impl.models.selector.llm_learning import fit_llm_artifacts
 
     reference = {(f"s{i}", f"t{i}-0") for i in range(9)}
     frame = learning_frame()

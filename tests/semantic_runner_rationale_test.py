@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 _MODULE_PATH = (
-    Path(__file__).resolve().parents[1] / "exact" / "impl" / "trainer" / "semantic_runner.py"
+    Path(__file__).resolve().parents[1] / "trace_om" / "impl" / "trainer" / "semantic_runner.py"
 )
 _SPEC = importlib.util.spec_from_file_location("semantic_runner_module", _MODULE_PATH)
 _MODULE = importlib.util.module_from_spec(_SPEC)
@@ -14,7 +14,7 @@ _SPEC.loader.exec_module(_MODULE)
 SemanticAlignmentRunner = _MODULE.SemanticAlignmentRunner
 
 _SCORER_MODULE_PATH = (
-    Path(__file__).resolve().parents[1] / "exact" / "impl" / "models" / "semantic_scorer.py"
+    Path(__file__).resolve().parents[1] / "trace_om" / "impl" / "models" / "semantic_scorer.py"
 )
 _SCORER_SPEC = importlib.util.spec_from_file_location("semantic_scorer_module", _SCORER_MODULE_PATH)
 _SCORER_MODULE = importlib.util.module_from_spec(_SCORER_SPEC)

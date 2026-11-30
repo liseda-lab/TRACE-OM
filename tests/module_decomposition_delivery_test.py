@@ -5,8 +5,8 @@ import sys
 
 import pytest
 
-from exact.core.actions import evaluation as evaluation_actions
-from exact.core.entities.mappings import EntityMapping
+from trace_om.core.actions import evaluation as evaluation_actions
+from trace_om.core.entities.mappings import EntityMapping
 
 
 def _pairs(mappings: list[EntityMapping]) -> list[tuple[str, str]]:
@@ -70,10 +70,10 @@ def test_evaluation_action_is_a_deprecated_function_alias(monkeypatch) -> None:
 
 
 def test_legacy_llm_routing_module_aliases_new_subsystem() -> None:
-    routing = importlib.import_module("exact.llm.routing")
-    sys.modules.pop("exact.utils.llm_routing", None)
+    routing = importlib.import_module("trace_om.llm.routing")
+    sys.modules.pop("trace_om.utils.llm_routing", None)
 
-    with pytest.deprecated_call(match="exact.llm.routing"):
-        legacy = importlib.import_module("exact.utils.llm_routing")
+    with pytest.deprecated_call(match="trace_om.llm.routing"):
+        legacy = importlib.import_module("trace_om.utils.llm_routing")
 
     assert legacy is routing

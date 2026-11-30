@@ -13,7 +13,7 @@ import pandas as pd
 import pytest
 
 
-from exact.utils.provenance import sha256_file
+from trace_om.utils.provenance import sha256_file
 
 
 def evaluation_cell(tmp_path):

@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from exact.impl.trainer import fitting
+from trace_om.impl.trainer import fitting
 from tests.grouped_fitting_test import (
     TinyDataset,
     TinyScorer,
@@ -61,7 +61,7 @@ def test_aggregate_is_unchanged_and_published_before_only_consumed_shards_retire
         return None
 
     monkeypatch.setattr(fitting, "freeze_json", publish)
-    monkeypatch.setattr("exact.runtime.numerical_cache.shared_training_scores", shared)
+    monkeypatch.setattr("trace_om.runtime.numerical_cache.shared_training_scores", shared)
     runner_at(tmp_path).fit_training_pool(batch_size=5)
     path = next(tmp_path.glob("fitting/*/training_scores.json"))
     assert path.read_bytes() == snapshots[0]
@@ -137,7 +137,7 @@ def test_legacy_shared_aggregate_remains_readable_without_republishing(tmp_path,
         assert "rows" not in kwargs
         return rows
 
-    monkeypatch.setattr("exact.runtime.numerical_cache.shared_training_scores", legacy_rows)
+    monkeypatch.setattr("trace_om.runtime.numerical_cache.shared_training_scores", legacy_rows)
     restarted = runner_at(tmp_path / "legacy-replay")
     restarted.fit_training_pool(batch_size=5)
     assert restarted.model.calls == []
@@ -149,7 +149,7 @@ def test_redundant_shard_unlink_failure_warns_once_without_failing_science(
     tmp_path, monkeypatch, caplog
 ):
     import logging
-    monkeypatch.setattr(logging.getLogger("exact"), "propagate", True)
+    monkeypatch.setattr(logging.getLogger("trace_om"), "propagate", True)
     unlink = Path.unlink
     deleted, retained = [], []
 

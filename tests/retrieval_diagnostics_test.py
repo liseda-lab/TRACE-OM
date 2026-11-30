@@ -1,6 +1,6 @@
 import pytest
 
-from exact.impl.retrieval import (
+from trace_om.impl.retrieval import (
     matched_mean_pool_size,
     retrieval_diagnostic_record,
     select_e05_candidate,

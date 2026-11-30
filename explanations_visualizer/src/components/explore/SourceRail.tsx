@@ -203,7 +203,7 @@ export function CandidateList({
       )}
       {error ? <ErrorNote error={error} onRetry={onRetry} what="Candidates" /> : null}
       {loading && !candidates.length ? <Skeleton lines={4} title={false} /> : null}
-      {!loading && !error && candidates.length === 0 && <p className="note">Exact saved no candidates for this source.</p>}
+      {!loading && !error && candidates.length === 0 && <p className="note">TRACE-OM saved no candidates for this source.</p>}
       <ol className="candidate-list">
         {candidates.map((candidate, index) => {
           const current = candidate.pair_id === selectedPair;

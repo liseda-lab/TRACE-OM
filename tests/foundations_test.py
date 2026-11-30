@@ -1,19 +1,19 @@
 import pytest
 import torch
 
-import exact.impl.metrics  # noqa: F401 - imports register metric implementations
-from exact.core.contracts.evaluator import IEvaluator
-from exact.core.contracts.seed import ISeedSetter
-from exact.core.entities.evaluation import (
+import trace_om.impl.metrics  # noqa: F401 - imports register metric implementations
+from trace_om.core.contracts.evaluator import IEvaluator
+from trace_om.core.contracts.seed import ISeedSetter
+from trace_om.core.entities.evaluation import (
     BackendEvaluation,
     EvaluationData,
     MetricNames,
 )
-from exact.core.entities.mappings import EntityMapping, ReferenceMapping
-from exact.core.entities.registry import ComponentRegistry, ComponentType
-from exact.impl import bootstrap_components
-from exact.impl.evaluator import Evaluator
-from exact.impl.models.semantic_scorer import SemanticScorer
+from trace_om.core.entities.mappings import EntityMapping, ReferenceMapping
+from trace_om.core.entities.registry import ComponentRegistry, ComponentType
+from trace_om.impl import bootstrap_components
+from trace_om.impl.evaluator import Evaluator
+from trace_om.impl.models.semantic_scorer import SemanticScorer
 
 
 class _TestEvaluator(IEvaluator):

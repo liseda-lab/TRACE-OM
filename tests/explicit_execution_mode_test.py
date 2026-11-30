@@ -5,10 +5,10 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from exact.core.actions.alignment import run_alignment
-from exact.core.entities.configs.config import ConfigModel
-from exact.impl.trainer import SemanticAlignmentRunner
-from exact.runs import RunLayout
+from trace_om.core.actions.alignment import run_alignment
+from trace_om.core.entities.configs.config import ConfigModel
+from trace_om.impl.trainer import SemanticAlignmentRunner
+from trace_om.runs import RunLayout
 
 
 @pytest.mark.parametrize("mode", ["global_alignment", "local_ranking"])

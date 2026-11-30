@@ -1,7 +1,7 @@
 "use client";
 
 // Exploration-app review (ReviewDecision), kept in this browser. It is deliberately not a
-// study response and never changes Exact's saved result.
+// study response and never changes TRACE-OM's saved result.
 
 import { useEffect, useState } from "react";
 
@@ -32,7 +32,7 @@ const ACTION_TEXT: Record<Exclude<Action, "">, string> = {
 };
 
 export function ReviewPanel({ packageId, pairId }: { packageId: string; pairId: string }) {
-  const storageKey = `exact.review.${packageId}.${pairId}`;
+  const storageKey = `trace-om.review.${packageId}.${pairId}`;
   const [review, setReview] = useState<Review | null>(null);
 
   useEffect(() => {
@@ -73,7 +73,7 @@ export function ReviewPanel({ packageId, pairId }: { packageId: string; pairId: 
         ))}
       </div>
       <p className="meta" aria-live="polite">
-        {review?.action ? `${ACTION_TEXT[review.action]}. ` : ""}Your review does not change Exact&apos;s saved result. It is stored only in this browser for this bundle: it is not sent anywhere, and clearing site data or using another browser loses it.
+        {review?.action ? `${ACTION_TEXT[review.action]}. ` : ""}Your review does not change TRACE-OM&apos;s saved result. It is stored only in this browser for this bundle: it is not sent anywhere, and clearing site data or using another browser loses it.
       </p>
     </section>
   );

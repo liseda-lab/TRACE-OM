@@ -1,10 +1,10 @@
 include README.md LICENSE CHANGELOG.md CONTRIBUTING.md MIGRATION.md
 recursive-include docs *.md
-recursive-include exact *.yaml *.json *.owl *.tsv *.txt
+recursive-include trace_om *.yaml *.json *.owl *.tsv *.txt
 recursive-include tests *.py *.json *.jsonl *.yaml *.yml *.owl *.tsv *.csv *.nt *.ttl *.trig
 recursive-include scripts *.py *.yml
 recursive-include explanations_visualizer *.ts *.tsx *.css *.json *.ico *.md
-recursive-include exact_inspect/static *
+recursive-include trace_om_inspect/static *
 prune explanations_visualizer/node_modules
 prune explanations_visualizer/.next
 prune explanations_visualizer/out

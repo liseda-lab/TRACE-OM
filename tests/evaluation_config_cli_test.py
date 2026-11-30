@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from exact.core.entities.configs.config import ConfigModel
-from exact.delivery.cli.eval import parse_arguments
+from trace_om.core.entities.configs.config import ConfigModel
+from trace_om.delivery.cli.eval import parse_arguments
 
 
 def test_evaluation_config_defaults_to_builtin() -> None:

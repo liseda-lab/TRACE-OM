@@ -27,7 +27,7 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
             <span className="origin-tag origin-generated">Generated</span> Prepared in advance; every claim cites the facts it rests on.
           </p>
           <p className="help-row">
-            <span className="origin-tag origin-matcher">Matcher record</span> What Exact saved when it ran.
+            <span className="origin-tag origin-matcher">Matcher record</span> What TRACE-OM saved when it ran.
           </p>
         </section>
         <section>
@@ -49,7 +49,7 @@ export function HelpDialog({ onClose }: { onClose: () => void }) {
               <svg width="44" height="10" aria-hidden="true">
                 <line x1="0" y1="5" x2="44" y2="5" stroke="currentColor" strokeWidth="2.5" strokeDasharray="10 4 2 4" />
               </svg>
-              Feature Exact selected when scoring
+              Feature TRACE-OM selected when scoring
             </li>
             <li>
               <svg width="44" height="10" aria-hidden="true">

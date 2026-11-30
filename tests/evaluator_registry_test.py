@@ -1,5 +1,5 @@
-from exact.core.entities.registry import ComponentRegistry, ComponentType
-from exact.impl.evaluators import BioMLEvaluator, BuiltinEvaluator
+from trace_om.core.entities.registry import ComponentRegistry, ComponentType
+from trace_om.impl.evaluators import BioMLEvaluator, BuiltinEvaluator
 
 
 def test_evaluator_backends_are_registered_by_stable_names() -> None:

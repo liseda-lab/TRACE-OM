@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from exact.core.entities.graph import Edge
-from exact.impl.models.graph_head import (
+from trace_om.core.entities.graph import Edge
+from trace_om.impl.models.graph_head import (
     FEATURE_SCHEMA,
     fit_graph_artifact,
     graph_pair_features,
@@ -57,14 +57,14 @@ def test_graph_fit_is_grouped_replayable_and_exact_on_logit_scale(tmp_path, monk
     assert np.allclose(contributions.sum(axis=1) + artifact["bias"], logits)
     assert probabilities[1] > probabilities[0]
     assert len(list((tmp_path / "head.json.folds").glob("*.json"))) == 3
-    original_minimize = __import__("exact.impl.models.graph_head", fromlist=["minimize"]).minimize
+    original_minimize = __import__("trace_om.impl.models.graph_head", fromlist=["minimize"]).minimize
     calls = []
 
     def count_calls(*args, **kwargs):
         calls.append(True)
         return original_minimize(*args, **kwargs)
 
-    monkeypatch.setattr("exact.impl.models.graph_head.minimize", count_calls)
+    monkeypatch.setattr("trace_om.impl.models.graph_head.minimize", count_calls)
     path.unlink()
     assert fit_graph_artifact(rows, refs, path, application=application, seed=17) == artifact
     assert len(calls) == 1  # Completed source folds survive final-head repair.

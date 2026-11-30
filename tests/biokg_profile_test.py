@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from exact.core.entities.configs.config import ConfigModel
+from trace_om.core.entities.configs.config import ConfigModel
 
-PROFILE = Path(__file__).parents[1] / "exact" / "resources" / "profiles" / "biokg.yaml"
+PROFILE = Path(__file__).parents[1] / "trace_om" / "resources" / "profiles" / "biokg.yaml"
 
 
 def test_biokg_profile_preserves_the_complete_ranked_candidate_pool() -> None:

@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pytest
 
-import exact.core.actions.alignment as alignment_actions
-import exact.delivery.common as delivery_common
-from exact.core.entities.configs.config import ConfigModel
-from exact.delivery.api.align import AlignmentRunner
-from exact.delivery.api.eval import EvaluationRunner
-from exact.delivery.cli.align import main as align_main
-from exact.delivery.cli.align import parse_arguments as parse_align_arguments
-from exact.delivery.cli.eval import main as eval_main
+import trace_om.core.actions.alignment as alignment_actions
+import trace_om.delivery.common as delivery_common
+from trace_om.core.entities.configs.config import ConfigModel
+from trace_om.delivery.api.align import AlignmentRunner
+from trace_om.delivery.api.eval import EvaluationRunner
+from trace_om.delivery.cli.align import main as align_main
+from trace_om.delivery.cli.align import parse_arguments as parse_align_arguments
+from trace_om.delivery.cli.eval import main as eval_main
 
 
 def _file(root: Path, name: str) -> Path:
@@ -116,7 +116,7 @@ def test_cli_and_api_alignment_share_preparation_and_action_assembly(
         assert request["target_file_path"] == target.resolve()
         assert request["training_reference_file_path"] == training.resolve()
         assert request["output_dir_path"] == output.resolve()
-        assert request["log_file_path"] == output.resolve() / "exact.log"
+        assert request["log_file_path"] == output.resolve() / "trace.log"
         assert request["run_eval"] is True
         assert isinstance(request["configs_file_path"], ConfigModel)
 

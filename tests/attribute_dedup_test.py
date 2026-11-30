@@ -3,7 +3,7 @@
 import pytest
 import torch
 
-from exact.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
+from trace_om.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
 
 
 def scorer(dedup):

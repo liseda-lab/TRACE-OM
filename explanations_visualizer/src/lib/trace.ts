@@ -1,5 +1,5 @@
 // Participant-facing reading of a recorded decision trace (21 F03). Stage IDs and reason codes
-// are the producer's (exact/runs/decisions.py) and are never rewritten; this module only
+// are the producer's (trace_om/runs/decisions.py) and are never rewritten; this module only
 // chooses words for them. The internal `prefilter` stage is shown as "Exact matching". A route
 // is called exact only when the producer recorded `exact_match_protected`; a retained event,
 // saved membership or a score of 1 is never read as an exact match. Unknown codes keep a

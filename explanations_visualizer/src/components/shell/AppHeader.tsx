@@ -17,7 +17,7 @@ export function BrandMark() {
         <circle cx="9" cy="13" r="7" fill="var(--source)" />
         <rect x="12" y="6" width="13" height="14" rx="3" fill="var(--target)" opacity="0.92" />
       </svg>
-      <span className="brand-name">Exact Explain</span>
+      <span className="brand-name">TRACE-OM</span>
     </span>
   );
 }

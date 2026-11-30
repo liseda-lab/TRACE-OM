@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from exact.impl.models.selector.oracle_replay import (
+from trace_om.impl.models.selector.oracle_replay import (
     observed_response_oracle,
     perfect_intervention,
 )
@@ -82,7 +82,7 @@ def test_oracle_refuses_unknown_negatives_and_unfrozen_candidates():
 
 
 def test_benchmark_outcomes_do_not_invent_training_labels_or_drop_unlabelled_sources(monkeypatch):
-    from exact.impl.models.selector import oracle_replay
+    from trace_om.impl.models.selector import oracle_replay
 
     frame = pd.DataFrame(
         [

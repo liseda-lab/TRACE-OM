@@ -7,13 +7,13 @@ import pandas as pd
 import pytest
 import torch
 
-from exact.impl.models.selector.feature_contract import (
+from trace_om.impl.models.selector.feature_contract import (
     SPECIFICITY_FEATURES,
     apply_feature_contract,
     feature_contract,
     restore_specificity_metadata,
 )
-from exact.impl.models.selector.fusion_fitting import fusion_scores
+from trace_om.impl.models.selector.fusion_fitting import fusion_scores
 from tests.fitting_storage_retention_test import runner_at
 from tests.grouped_fitting_test import selector, training_rows
 

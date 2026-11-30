@@ -8,16 +8,16 @@ from threading import Barrier
 import httpx
 import pytest
 
-from exact.llm.ledger import RequestLedger
-from exact.llm.routing import LLMProfile, OpenRouterClient
+from trace_om.llm.ledger import RequestLedger
+from trace_om.llm.routing import LLMProfile, OpenRouterClient
 
 
 @pytest.fixture(autouse=True)
 def isolated_fake_transport(monkeypatch):
     # These tests replace the wire transport and exercise paid-attempt accounting.
     # A process-wide zero allowance must not prohibit their synthetic requests.
-    monkeypatch.delenv("EXACT_OPENROUTER_REQUEST_CAP", raising=False)
-    monkeypatch.delenv("EXACT_OPENROUTER_TOKEN_CAP", raising=False)
+    monkeypatch.delenv("TRACE_OPENROUTER_REQUEST_CAP", raising=False)
+    monkeypatch.delenv("TRACE_OPENROUTER_TOKEN_CAP", raising=False)
     def no_network(*args, **kwargs):
         raise AssertionError("Test attempted an unmocked HTTP request")
     monkeypatch.setattr(httpx.Client, "request", no_network)

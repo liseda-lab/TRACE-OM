@@ -4,8 +4,8 @@ import "@/styles/base.css";
 import "@/styles/app.css";
 
 export const metadata: Metadata = {
-  title: "Exact Explain",
-  description: "Inspect ontology entities, Exact's saved matching decisions and prepared explanations.",
+  title: "TRACE-OM explanation interface",
+  description: "Inspect ontology entities, TRACE-OM's saved matching decisions and prepared explanations.",
   referrer: "no-referrer",
 };
 
@@ -16,7 +16,7 @@ export const viewport: Viewport = {
 
 // Applies stored text size and theme before first paint. Static content, so the server
 // can allow it by hash under a strict Content-Security-Policy.
-const PREFERENCES_BOOTSTRAP = `try{var s=Number(localStorage.getItem("exact.textScale"));if([1,1.125,1.25,1.5,1.75,2].indexOf(s)>=0)document.documentElement.style.setProperty("--text-scale",String(s));var t=localStorage.getItem("exact.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}`;
+const PREFERENCES_BOOTSTRAP = `try{var s=Number((localStorage.getItem("trace-om.textScale")??localStorage.getItem("exact.textScale")));if([1,1.125,1.25,1.5,1.75,2].indexOf(s)>=0)document.documentElement.style.setProperty("--text-scale",String(s));var t=(localStorage.getItem("trace-om.theme")??localStorage.getItem("exact.theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

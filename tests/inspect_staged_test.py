@@ -13,10 +13,10 @@ import pytest
 
 pytestmark = pytest.mark.skipif(sys.version_info < (3, 11), reason="Viewer needs Python 3.11")
 
-from exact_inspect.contracts import DomainError, file_hash
-from exact_inspect.decisions import DecisionStore
-from exact_inspect.models import Candidate, PairResponse
-from exact_inspect.staged import bind_staged, import_staged, validate_bound
+from trace_om_inspect.contracts import DomainError, file_hash
+from trace_om_inspect.decisions import DecisionStore
+from trace_om_inspect.models import Candidate, PairResponse
+from trace_om_inspect.staged import bind_staged, import_staged, validate_bound
 
 
 def write(path, data):
@@ -336,8 +336,8 @@ def acceptance_fixture(root, retained=False):
 
 @pytest.mark.parametrize("retained", [False, True])
 def test_acceptance_membership_roundtrip_and_private_policy_redaction(tmp_path, retained):
-    from exact_inspect.contracts import VisibilityPolicy
-    from exact_inspect.decisions_export import export_policy_run
+    from trace_om_inspect.contracts import VisibilityPolicy
+    from trace_om_inspect.decisions_export import export_policy_run
 
     options, contexts = acceptance_fixture(tmp_path, retained)
     store = build(options, contexts, tmp_path / "view")

@@ -1,6 +1,6 @@
 import importlib.util
 
-from exact.core.entities.registry import ComponentRegistry, ComponentType
+from trace_om.core.entities.registry import ComponentRegistry, ComponentType
 
 
 def test_transient_module_execution_does_not_register_unimportable_component(tmp_path):
@@ -8,8 +8,8 @@ def test_transient_module_execution_does_not_register_unimportable_component(tmp
     module_path.write_text(
         "\n".join(
             [
-                "from exact.core.contracts.base import SelfRegisteringComponent",
-                "from exact.core.entities.registry import ComponentType",
+                "from trace_om.core.contracts.base import SelfRegisteringComponent",
+                "from trace_om.core.entities.registry import ComponentType",
                 "class TransientComponent(SelfRegisteringComponent):",
                 "    component_type = ComponentType.MODEL",
                 "",

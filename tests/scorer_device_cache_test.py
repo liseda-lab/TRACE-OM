@@ -2,7 +2,7 @@
 
 import torch
 
-from exact.impl.models.scorer_common import _DeviceEmbeddingRows
+from trace_om.impl.models.scorer_common import _DeviceEmbeddingRows
 
 
 def test_resident_rows_preserve_duplicates_order_and_replacement():
@@ -75,13 +75,13 @@ def test_pair_prefetch_preserves_uneven_missing_and_tied_evidence(monkeypatch):
         "src_label_lists": [["same", "same", "synonym"], ["same"], []],
         "tgt_label_lists": [["same"], ["same", "synonym"], []],
     }
-    monkeypatch.delenv("EXACT_EXPERIMENT_RUNTIME", raising=False)
-    monkeypatch.delenv("EXACT_EMBEDDING_CACHE_DIR", raising=False)
-    monkeypatch.setenv("EXACT_EVIDENCE_PREFETCH", "0")
+    monkeypatch.delenv("TRACE_EXPERIMENT_RUNTIME", raising=False)
+    monkeypatch.delenv("TRACE_EMBEDDING_CACHE_DIR", raising=False)
+    monkeypatch.setenv("TRACE_EVIDENCE_PREFETCH", "0")
     plain, plain_calls = model()
     expected = plain(**args)
-    monkeypatch.setenv("EXACT_EVIDENCE_PREFETCH", "1")
-    monkeypatch.setenv("EXACT_EVIDENCE_PREFETCH_BATCH_SIZE", "64")
+    monkeypatch.setenv("TRACE_EVIDENCE_PREFETCH", "1")
+    monkeypatch.setenv("TRACE_EVIDENCE_PREFETCH_BATCH_SIZE", "64")
     prefetched, calls = model()
     actual = prefetched(**args)
     for name, value in expected.items():
@@ -103,11 +103,11 @@ def test_prefetch_bounds_distinct_texts_and_disables_without_encoding(monkeypatc
     scorer.lex_model = SimpleNamespace()
     calls = []
     scorer.encode_labels_batch = lambda texts: calls.append(texts)
-    monkeypatch.setenv("EXACT_EVIDENCE_PREFETCH_MAX_TEXTS", "3")
-    monkeypatch.setenv("EXACT_EVIDENCE_PREFETCH_BATCH_SIZE", "2")
+    monkeypatch.setenv("TRACE_EVIDENCE_PREFETCH_MAX_TEXTS", "3")
+    monkeypatch.setenv("TRACE_EVIDENCE_PREFETCH_BATCH_SIZE", "2")
     scorer._prefetch_evidence_embeddings([], [["a", "a", "b", "c", "d"]])
     assert calls == [["a", "b"], ["c"]]
-    monkeypatch.setenv("EXACT_EVIDENCE_PREFETCH", "0")
+    monkeypatch.setenv("TRACE_EVIDENCE_PREFETCH", "0")
     scorer._prefetch_evidence_embeddings([], [["new"]])
     assert calls == [["a", "b"], ["c"]]
 
@@ -128,6 +128,6 @@ def test_prefetch_oom_retries_smaller_batches_without_dropping_texts(monkeypatch
         encoded.extend(texts)
 
     scorer.encode_labels_batch = encode
-    monkeypatch.setenv("EXACT_EVIDENCE_PREFETCH_BATCH_SIZE", "8")
+    monkeypatch.setenv("TRACE_EVIDENCE_PREFETCH_BATCH_SIZE", "8")
     scorer._prefetch_evidence_embeddings([], [["a", "b", "c", "d", "e"]])
     assert encoded == ["a", "b", "c", "d", "e"]

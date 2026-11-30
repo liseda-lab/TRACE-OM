@@ -2,8 +2,8 @@
 import json
 from types import SimpleNamespace
 import pytest
-from exact.utils.frozen_inference import freeze_runtime_fitted_artifacts, inject_runtime_fitted_artifacts
-from exact.utils.provenance import dataset_signature_for_paths
+from trace_om.utils.frozen_inference import freeze_runtime_fitted_artifacts, inject_runtime_fitted_artifacts
+from trace_om.utils.provenance import dataset_signature_for_paths
 
 
 def fixture(tmp_path):

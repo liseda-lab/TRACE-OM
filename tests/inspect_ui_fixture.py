@@ -12,10 +12,10 @@ from pathlib import Path
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from exact.runs import ExplanationStore, RunLayout, refresh_manifest
-from exact.runs.decisions import append_event, event, observe_selection, write_candidate_decisions
-from exact_inspect.cli import main
-from exact_inspect.contracts import file_hash
+from trace_om.runs import ExplanationStore, RunLayout, refresh_manifest
+from trace_om.runs.decisions import append_event, event, observe_selection, write_candidate_decisions
+from trace_om_inspect.cli import main
+from trace_om_inspect.contracts import file_hash
 
 
 def create_fixture(tmp_path):
@@ -139,19 +139,19 @@ SubClassOf(<urn:{side}:leaf> <urn:{side}:root>)
 
 if __name__ == "__main__":
     import uvicorn
-    from exact_inspect.app import create_app
-    from exact_inspect.artifacts import export_archive
-    from exact_inspect.settings import InspectSettings
+    from trace_om_inspect.app import create_app
+    from trace_om_inspect.artifacts import export_archive
+    from trace_om_inspect.settings import InspectSettings
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", required=True, type=Path)
     parser.add_argument("--port", required=True, type=int)
     parser.add_argument("--input-archive", type=Path, help="Serve an existing production-test export")
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix="exact-ui-fixture-") as directory:
+    with tempfile.TemporaryDirectory(prefix="trace-ui-fixture-") as directory:
         root = Path(directory)
         if args.input_archive:
-            from exact_inspect.artifacts import BundleLibrary
+            from trace_om_inspect.artifacts import BundleLibrary
             library = BundleLibrary(root / "library")
             imported = library.import_archive(args.input_archive)
             manifest = library.select(imported.package_id)

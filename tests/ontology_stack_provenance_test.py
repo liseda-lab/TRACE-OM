@@ -7,12 +7,12 @@ from pathlib import Path
 import pyowl_core
 import pytest
 
-from exact.ontology import load_ontology
-from exact.ontology.provenance import (
+from trace_om.ontology import load_ontology
+from trace_om.ontology.provenance import (
     _projector_consumer_handoff,
     ontology_stack_provenance,
 )
-from exact.ontology.reasoning import ConsumerHandoffProvenance
+from trace_om.ontology.reasoning import ConsumerHandoffProvenance
 
 FIXTURES = Path(__file__).parent / "fixtures" / "ontologies"
 _SCHEMA_1_DESCRIPTOR_SHA256 = "9ad29db6a7e616f65cea2957bc5ba8d1f9b99ef0eb1fe1432c09be25786267b5"
@@ -48,7 +48,7 @@ def test_ontology_stack_provenance_is_complete_and_path_free() -> None:
     provenance = source.ontology_stack_provenance()
 
     assert provenance["kind"] == "owl"
-    assert provenance["exact"] == {"package_version": version("exact-om")}
+    assert provenance["trace_om"] == {"package_version": version("trace-om")}
     core = provenance["core"]
     assert core["shared_snapshot"] is True
     assert set(core["fingerprints"]) == {"structural", "logical", "signature"}

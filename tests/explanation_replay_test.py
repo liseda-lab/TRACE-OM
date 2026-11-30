@@ -7,9 +7,9 @@ import pandas as pd
 import pytest
 import torch
 
-from exact.core.entities.configs.dataset import DatasetMask
-from exact.core.entities.mappings import EntityMapping
-from exact.impl.trainer import SemanticAlignmentRunner
+from trace_om.core.entities.configs.dataset import DatasetMask
+from trace_om.core.entities.mappings import EntityMapping
+from trace_om.impl.trainer import SemanticAlignmentRunner
 from tests.pair_adaptive_experiments_test import _scorer, _TinyDataset
 from tests.trainer_run_layout_test import _Dataset, _Model
 
@@ -294,7 +294,7 @@ def test_lexical_controls_replay_from_serialized_distinct_candidates_and_labels(
 def test_candidate_audit_uses_source_audit_json_policy(tmp_path):
     from copy import deepcopy
 
-    from exact.runs.decisions import digest
+    from trace_om.runs.decisions import digest
 
     runner = SemanticAlignmentRunner(
         dataset=_Dataset(), model=_Model, device=torch.device("cpu"), output_dir=tmp_path

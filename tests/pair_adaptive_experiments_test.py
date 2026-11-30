@@ -13,10 +13,10 @@ import pytest
 import torch
 
 
-from exact.core.entities.kinds import EntityKind
+from trace_om.core.entities.kinds import EntityKind
 
 
-from exact.impl.models.pair_adaptive_experiments import (
+from trace_om.impl.models.pair_adaptive_experiments import (
     JsonExperimentArtifact,
     abbreviation_similarity,
     isub_similarity,
@@ -25,7 +25,7 @@ from exact.impl.models.pair_adaptive_experiments import (
 )
 
 
-from exact.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
+from trace_om.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
 
 
 def _scorer(**kwargs) -> PairAdaptiveSemanticScorer:
@@ -695,18 +695,18 @@ def _evidence_forward(scorer):
 @pytest.mark.parametrize("block", [2, 32])
 @pytest.mark.parametrize("bank", ["full", "attrs_labels", "attrs_only"])
 def test_staged_channels_preserve_scores_evidence_routes_and_ties(monkeypatch, block, bank):
-    monkeypatch.setenv("EXACT_EXPERIMENT_ROLE", "throughput_fixture")
-    monkeypatch.setenv("EXACT_PRIMITIVE_NAMESPACE", "qualification-staged-fixture")
-    monkeypatch.setenv("EXACT_EVIDENCE_PREFETCH", "0")
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_BATCHING", "0")
+    monkeypatch.setenv("TRACE_EXPERIMENT_ROLE", "throughput_fixture")
+    monkeypatch.setenv("TRACE_PRIMITIVE_NAMESPACE", "qualification-staged-fixture")
+    monkeypatch.setenv("TRACE_EVIDENCE_PREFETCH", "0")
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_BATCHING", "0")
     scorer, calls = _evidence_scorer(monkeypatch, attr={"enabled": True, "bank": bank})
     legacy = _evidence_forward(scorer)
     calls["contexts"].clear()
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_BATCHING", "1")
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_SCHEDULE", "staged")
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_ENCODER", "batch")
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_MATRIX_KERNEL", "bmm")
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_BLOCK_PAIRS", str(block))
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_BATCHING", "1")
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_SCHEDULE", "staged")
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_ENCODER", "batch")
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_MATRIX_KERNEL", "bmm")
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_BLOCK_PAIRS", str(block))
     batched = _evidence_forward(scorer)
     for key, value in legacy.items():
         if isinstance(value, torch.Tensor):
@@ -730,12 +730,12 @@ def test_staged_channels_preserve_scores_evidence_routes_and_ties(monkeypatch, b
 def test_unqualified_batching_rejected_before_cache_or_evidence(
     monkeypatch, role, namespace, cache_enabled
 ):
-    import exact.runtime.numerical_cache as numerical
+    import trace_om.runtime.numerical_cache as numerical
 
     scorer, calls = _evidence_scorer(monkeypatch)
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_BATCHING", "1")
-    monkeypatch.setenv("EXACT_NUMERICAL_CACHE", cache_enabled)
-    for name, value in (("EXACT_EXPERIMENT_ROLE", role), ("EXACT_PRIMITIVE_NAMESPACE", namespace)):
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_BATCHING", "1")
+    monkeypatch.setenv("TRACE_NUMERICAL_CACHE", cache_enabled)
+    for name, value in (("TRACE_EXPERIMENT_ROLE", role), ("TRACE_PRIMITIVE_NAMESPACE", namespace)):
         if value is None:
             monkeypatch.delenv(name, raising=False)
         else:
@@ -748,16 +748,16 @@ def test_unqualified_batching_rejected_before_cache_or_evidence(
 
 
 def test_default_unbatched_scoring_remains_admitted_outside_qualification(monkeypatch):
-    monkeypatch.delenv("EXACT_PAIR_CONTEXT_BATCHING", raising=False)
-    monkeypatch.setenv("EXACT_EXPERIMENT_ROLE", "reporting")
-    monkeypatch.setenv("EXACT_PRIMITIVE_NAMESPACE", "scientific")
+    monkeypatch.delenv("TRACE_PAIR_CONTEXT_BATCHING", raising=False)
+    monkeypatch.setenv("TRACE_EXPERIMENT_ROLE", "reporting")
+    monkeypatch.setenv("TRACE_PRIMITIVE_NAMESPACE", "scientific")
     scorer, _ = _evidence_scorer(monkeypatch)
     assert len(_evidence_forward(scorer)["explanations"]) == 5
 
 
 def test_prepared_payload_scope_restores_after_failure():
     from types import SimpleNamespace
-    from exact.impl.models.pair_adaptive_batch import call_prepared
+    from trace_om.impl.models.pair_adaptive_batch import call_prepared
     scorer = SimpleNamespace(_prepared_evidence_result=("outer", {}))
     def fail():
         raise RuntimeError("fixture failure")
@@ -768,7 +768,7 @@ def test_prepared_payload_scope_restores_after_failure():
 
 def test_context_batch_oom_reduces_batch_without_losing_texts(monkeypatch):
     from types import SimpleNamespace
-    from exact.impl.models.pair_adaptive_batch import _encode_unique
+    from trace_om.impl.models.pair_adaptive_batch import _encode_unique
     seen = []
     def encode(texts):
         if len(texts) > 2:
@@ -776,7 +776,7 @@ def test_context_batch_oom_reduces_batch_without_losing_texts(monkeypatch):
         seen.extend(texts)
         return torch.tensor([[1.0, 0.0] for _ in texts])
     scorer = SimpleNamespace(encode_contexts_batch=encode)
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_TEXT_BATCH", "64")
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_TEXT_BATCH", "64")
     vectors = _encode_unique(scorer, ["a", "b", "a", "c", "d", "e"], "similarity")
     assert seen == ["a", "b", "c", "d", "e"]
     assert list(vectors) == seen

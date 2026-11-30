@@ -6,10 +6,10 @@ from typing import Any
 
 import pytest
 
-from exact.core.actions.alignment import AlignmentAction
-from exact.core.entities.configs.config import ConfigModel
-from exact.runs import RunLayout
-from exact.utils.timing import CacheStatus, TimingLedger
+from trace_om.core.actions.alignment import AlignmentAction
+from trace_om.core.entities.configs.config import ConfigModel
+from trace_om.runs import RunLayout
+from trace_om.utils.timing import CacheStatus, TimingLedger
 
 FIXTURES = Path(__file__).parent / "fixtures" / "ontologies"
 

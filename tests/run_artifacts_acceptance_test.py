@@ -11,10 +11,10 @@ from typing import Any
 import torch
 import zstandard as zstd
 
-from exact.core.contracts.model import IModel
-from exact.core.entities.configs.dataset import DatasetMask
-from exact.impl.trainer import SemanticAlignmentRunner
-from exact.runs import ExplanationStore, RunLayout, RunReader, refresh_manifest
+from trace_om.core.contracts.model import IModel
+from trace_om.core.entities.configs.dataset import DatasetMask
+from trace_om.impl.trainer import SemanticAlignmentRunner
+from trace_om.runs import ExplanationStore, RunLayout, RunReader, refresh_manifest
 
 FIXTURE_ROOT = Path(__file__).parent / "fixtures" / "runs" / "legacy_v1"
 INTERRUPTION_WORKER = Path(__file__).parent / "helpers" / "wp_l_interrupted_run.py"

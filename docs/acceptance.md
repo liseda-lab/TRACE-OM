@@ -3,9 +3,9 @@
 The acceptance model scores each candidate in relation to the other candidates for both endpoints. Extraction resolves competing claims on a target, producing a one-to-one alignment. Run acceptance on the **complete candidate graph for one ontology pair**. Splitting the graph changes both relative features and conflicts.
 
 ```sh
-exact acceptance fit --candidates scored.jsonl --train train.tsv \
+trace acceptance fit --candidates scored.jsonl --train train.tsv \
   --valid valid.tsv --output acceptance --threads 4
-exact acceptance apply --candidates scored.jsonl --model acceptance \
+trace acceptance apply --candidates scored.jsonl --model acceptance \
   --policy partial --output alignment --threads 4
 ```
 
@@ -44,12 +44,12 @@ The fit chooses thresholds from TRAIN out-of-fold scores. The `partial` objectiv
 Import a trusted `(scaler, estimator)` joblib tuple with the expected 33 features, training scikit-learn version, and the threshold and extraction method from its fit record:
 
 ```sh
-exact acceptance import-model --model frozen-edge-model.joblib --trusted-model \
+trace acceptance import-model --model frozen-edge-model.joblib --trusted-model \
   --threshold 0.10 --mode assignment --policy partial --output frozen-acceptance
-exact acceptance apply --candidates scored.jsonl --model frozen-acceptance \
+trace acceptance apply --candidates scored.jsonl --model frozen-acceptance \
   --policy partial --output alignment
 ```
 
-Joblib deserialization can execute code. Only import models from a trusted source. Keep the manifest with the model. For an older calibrated rank/winner selector, use `exact acceptance import-retained --head selector.json --temperature VALUE --output retained` with its recorded temperature, followed by `exact acceptance apply-retained --candidates scored.jsonl --model retained --output alignment`. This compatibility command applies the original numeric head.
+Joblib deserialization can execute code. Only import models from a trusted source. Keep the manifest with the model. For an older calibrated rank/winner selector, use `trace acceptance import-retained --head selector.json --temperature VALUE --output retained` with its recorded temperature, followed by `trace acceptance apply-retained --candidates scored.jsonl --model retained --output alignment`. This compatibility command applies the original numeric head.
 
 Fitting checkpoints each completed fold. Reuse the same command and files to resume, or choose a new output directory after changing the inputs or settings.

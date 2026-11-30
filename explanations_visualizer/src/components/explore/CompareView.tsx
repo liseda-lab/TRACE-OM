@@ -32,11 +32,11 @@ const FIRST_LOAD_PAGES = 5;
 const PAGE = 100;
 /** Bound automatic linked-pair lookup; visitors may continue explicitly. */
 const PAIR_SEARCH_PAGES = 20;
-const CHOICE_KEY = "exact.compare.choice";
+const CHOICE_KEY = "trace-om.compare.choice";
 
 function readChoice(): string | null {
   try {
-    return window.localStorage.getItem(CHOICE_KEY);
+    return window.localStorage.getItem(CHOICE_KEY) ?? window.localStorage.getItem("exact.compare.choice");
   } catch {
     return null;
   }

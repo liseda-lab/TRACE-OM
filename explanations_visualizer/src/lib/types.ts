@@ -1,5 +1,5 @@
-// Wire types for the exact-explain/1.0 read API. They mirror exact_inspect/contracts.py and
-// exact_inspect/models.py; the backend owns interpretation, the frontend only presents it.
+// Wire types for the exact-explain/1.0 read API. They mirror trace_om_inspect/contracts.py and
+// trace_om_inspect/models.py; the backend owns interpretation, the frontend only presents it.
 
 export type EntityKind = "class" | "object_property" | "data_property" | "individual";
 

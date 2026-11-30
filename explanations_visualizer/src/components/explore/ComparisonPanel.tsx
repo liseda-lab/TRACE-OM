@@ -75,7 +75,7 @@ export function ComparisonPanel({ source, target, cite, headingLevel = 2 }: { so
                 <GroupedClaims claims={claims} ontologies={data.factOntologies} cite={citeFact} Group={Group} quote={view.quote} showExcerpts={showExcerpts} setShowExcerpts={setShowExcerpts} />
               )}
               {explanation.presentation?.scope_note && <p className="meta comparison-scope">{explanation.presentation.scope_note}</p>}
-              <ProvenanceDetails provenance={data.provenance} limitations={explanation.limitations} note="Prepared without Exact's score or verdict." />
+              <ProvenanceDetails provenance={data.provenance} limitations={explanation.limitations} note="Prepared without TRACE-OM's score or verdict." />
             </>
           );
         })()}

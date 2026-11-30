@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from exact.delivery.api.eval import EvaluationRunner
+from trace_om.delivery.api.eval import EvaluationRunner
 
 DATA_DIR = Path.cwd() / "data"
 NCIT_DIR = DATA_DIR / "ncit-doid"

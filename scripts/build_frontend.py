@@ -32,7 +32,7 @@ def main():
             raise RuntimeError(f"Missing frontend route: {route}")
     if any((export / page).exists() for page in ("participate", "admin", "legacy")):
         raise RuntimeError("Unexpected product in the local frontend export")
-    destination = root / "exact_inspect" / "static"
+    destination = root / "trace_om_inspect" / "static"
     if destination.exists():
         shutil.rmtree(destination)
     shutil.copytree(export, destination)

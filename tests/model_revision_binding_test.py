@@ -6,17 +6,17 @@ from typing import Any
 import pandas as pd
 import torch
 
-from exact.core.entities.configs.config import CandidatesConfig, LLMProfileConfig
-from exact.core.entities.configs.migration import migrate_v1_mapping
-from exact.core.entities.kinds import EntityKind
-from exact.impl.datasets import base as base_module
-from exact.impl.datasets.base import BaseAlignmentDataset
-from exact.impl.models import scorer_common as scorer_common_module
-from exact.impl.models import semantic_llm as semantic_llm_module
-from exact.impl.models import semantic_scorer as semantic_scorer_module
-from exact.impl.models.semantic_scorer import SemanticScorer
-from exact.impl.trainer.runner import SemanticAlignmentRunner
-from exact.llm.routing import LLMRouter
+from trace_om.core.entities.configs.config import CandidatesConfig, LLMProfileConfig
+from trace_om.core.entities.configs.migration import migrate_v1_mapping
+from trace_om.core.entities.kinds import EntityKind
+from trace_om.impl.datasets import base as base_module
+from trace_om.impl.datasets.base import BaseAlignmentDataset
+from trace_om.impl.models import scorer_common as scorer_common_module
+from trace_om.impl.models import semantic_llm as semantic_llm_module
+from trace_om.impl.models import semantic_scorer as semantic_scorer_module
+from trace_om.impl.models.semantic_scorer import SemanticScorer
+from trace_om.impl.trainer.runner import SemanticAlignmentRunner
+from trace_om.llm.routing import LLMRouter
 
 
 class _Source:

@@ -13,11 +13,11 @@ pytestmark = [pytest.mark.requires_data, pytest.mark.slow]
 
 @pytest.fixture
 def cli_command():
-    data_dir = Path(os.environ.get("EXACT_TEST_DATA_DIR", NCIT_DIR))
+    data_dir = Path(os.environ.get("TRACE_TEST_DATA_DIR", NCIT_DIR))
     source_ontology_file = str(data_dir / "ncit.owl")
     target_ontology_file = str(data_dir / "doid.owl")
-    output_dir = os.environ.get("EXACT_TEST_OUTPUT_DIR", str(EXP_DIR / "test"))
-    config_file = os.environ.get("EXACT_TEST_CONFIG", str(EXP_DIR / "test" / "config.yaml"))
+    output_dir = os.environ.get("TRACE_TEST_OUTPUT_DIR", str(EXP_DIR / "test"))
+    config_file = os.environ.get("TRACE_TEST_CONFIG", str(EXP_DIR / "test" / "config.yaml"))
     reference_file = str(data_dir / "train.tsv")
     candidates_file = str(data_dir / "test.cands.tsv")
     full_reference_file = str(data_dir / "test.tsv")
@@ -37,7 +37,7 @@ def cli_command():
     command = [
         "poetry",
         "run",
-        "exact",
+        "trace",
         "-s",
         source_ontology_file,
         "-t",
@@ -56,7 +56,7 @@ def cli_command():
         "-e",
     ]
 
-    device = os.environ.get("EXACT_TEST_DEVICE")
+    device = os.environ.get("TRACE_TEST_DEVICE")
     if device is not None:
         command.extend(["--device", device])
     return command

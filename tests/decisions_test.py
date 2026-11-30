@@ -7,10 +7,10 @@ from concurrent.futures import ThreadPoolExecutor
 import httpx
 import pytest
 
-from exact.llm import prompt_budget as budget
-from exact.llm import spending_admission as admission
-from exact.llm.decisions import DecisionsClient, predicate_identity
-from exact.llm.ledger import request_identity
+from trace_om.llm import prompt_budget as budget
+from trace_om.llm import spending_admission as admission
+from trace_om.llm.decisions import DecisionsClient, predicate_identity
+from trace_om.llm.ledger import request_identity
 from tests.hosted_spending_admission_test import install
 from tests.llm_prompt_budget_test import Tokenizer, policy
 
@@ -18,10 +18,10 @@ from tests.llm_prompt_budget_test import Tokenizer, policy
 @pytest.fixture
 def guarded(tmp_path, monkeypatch):
     for name in (
-        "EXACT_EXPERIMENT_MODE",
-        "EXACT_OPENROUTER_REQUEST_CAP",
-        "EXACT_OPENROUTER_TOKEN_CAP",
-        "EXACT_HOSTED_CACHE_ONLY",
+        "TRACE_EXPERIMENT_MODE",
+        "TRACE_OPENROUTER_REQUEST_CAP",
+        "TRACE_OPENROUTER_TOKEN_CAP",
+        "TRACE_HOSTED_CACHE_ONLY",
         "OPENROUTER_API_KEY",
     ):
         monkeypatch.delenv(name, raising=False)
@@ -72,7 +72,7 @@ def test_predicate_replay_counts_reported_usage_once_and_preserves_raw(guarded, 
     client, state, tokenizer = guarded
     first = predict(client)
     client._api_key = None
-    monkeypatch.setenv("EXACT_HOSTED_CACHE_ONLY", "1")
+    monkeypatch.setenv("TRACE_HOSTED_CACHE_ONLY", "1")
     second = predict(client)
     assert first["probability"] == second["probability"] == 0.75
     assert first["request_id"] == second["request_id"]
@@ -363,8 +363,8 @@ def test_hard_spending_cap_pauses_new_calls_but_keeps_cache_usable(guarded, tmp_
 
 def test_missing_required_binding_cannot_send(guarded, monkeypatch):
     client, state, _ = guarded
-    monkeypatch.delenv("EXACT_HOSTED_SPENDING_POLICY_PATH")
-    monkeypatch.delenv("EXACT_HOSTED_SPENDING_POLICY_SHA256")
+    monkeypatch.delenv("TRACE_HOSTED_SPENDING_POLICY_PATH")
+    monkeypatch.delenv("TRACE_HOSTED_SPENDING_POLICY_SHA256")
     with pytest.raises(admission.HostedSpendingError, match="bound v2"):
         predict(client)
     assert not state["calls"] and not attempts(client)

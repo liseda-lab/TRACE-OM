@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from exact.core.entities.ontology import OntologyGraph
-from exact.core.entities.graph import Edge
-from exact.ontology import load_ontology
+from trace_om.core.entities.ontology import OntologyGraph
+from trace_om.core.entities.graph import Edge
+from trace_om.ontology import load_ontology
 
 
 class CountedEdges:

@@ -5,14 +5,14 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from exact.impl.models.pair_adaptive_batch import (
+from trace_om.impl.models.pair_adaptive_batch import (
     _batch_matrices,
     call_prepared,
     execution_options,
     prepare_structural_block,
     score_evidence_job,
 )
-from exact.impl.models.pair_adaptive_channels import _host_lists
+from trace_om.impl.models.pair_adaptive_channels import _host_lists
 from tests.pair_adaptive_experiments_test import _evidence_forward, _evidence_scorer
 
 
@@ -26,10 +26,10 @@ def _assert_equal_output(expected, actual):
 
 @pytest.mark.parametrize("block", [1, 2, 32])
 def test_strict_batches_preserve_shape_sensitive_first_touch_and_replay(monkeypatch, block):
-    monkeypatch.setenv("EXACT_EXPERIMENT_ROLE", "throughput_fixture")
-    monkeypatch.setenv("EXACT_PRIMITIVE_NAMESPACE", "qualification-sensitive-encoder")
-    monkeypatch.setenv("EXACT_EVIDENCE_PREFETCH", "0")
-    monkeypatch.delenv("EXACT_EXPERIMENT_RUNTIME", raising=False)
+    monkeypatch.setenv("TRACE_EXPERIMENT_ROLE", "throughput_fixture")
+    monkeypatch.setenv("TRACE_PRIMITIVE_NAMESPACE", "qualification-sensitive-encoder")
+    monkeypatch.setenv("TRACE_EVIDENCE_PREFETCH", "0")
+    monkeypatch.delenv("TRACE_EXPERIMENT_RUNTIME", raising=False)
 
     def make_scorer():
         scorer, _ = _evidence_scorer(monkeypatch, attr={"enabled": True, "bank": "full"})
@@ -57,12 +57,12 @@ def test_strict_batches_preserve_shape_sensitive_first_touch_and_replay(monkeypa
         scorer.encode_contexts_batch = lambda texts: encode(texts, "contexts")
         return scorer, calls
 
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_BATCHING", "0")
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_BATCHING", "0")
     plain, plain_calls = make_scorer()
     cold = _evidence_forward(plain)
     warm = _evidence_forward(plain)
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_BATCHING", "1")
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_BLOCK_PAIRS", str(block))
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_BATCHING", "1")
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_BLOCK_PAIRS", str(block))
     strict, strict_calls = make_scorer()
     _assert_equal_output(cold, _evidence_forward(strict))
     _assert_equal_output(warm, _evidence_forward(strict))
@@ -71,9 +71,9 @@ def test_strict_batches_preserve_shape_sensitive_first_touch_and_replay(monkeypa
 
 @pytest.mark.parametrize("missing", [None, "attributes", "similarity", "hierarchy"])
 def test_staged_blocks_only_compute_channel_cache_misses(monkeypatch, missing):
-    import exact.runtime.numerical_cache as numerical
+    import trace_om.runtime.numerical_cache as numerical
 
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_BATCHING", "0")
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_BATCHING", "0")
     scorer, _ = _evidence_scorer(monkeypatch, attr={"enabled": True, "bank": "full"})
     dataset = scorer._attached_dataset
     src, tgt = dataset.get_entity_features("source", "src"), dataset.get_entity_features(
@@ -145,7 +145,7 @@ def test_prepared_cache_hit_does_not_repeat_cache_lookup():
 
 @pytest.mark.parametrize("kernel", ["mm", "bmm"])
 def test_matrix_batches_keep_device_and_empty_shapes(monkeypatch, kernel):
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_MATRIX_KERNEL", kernel)
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_MATRIX_KERNEL", kernel)
     scorer = SimpleNamespace(
         device="meta",
         use_context=True,
@@ -168,8 +168,8 @@ def test_matrix_batches_keep_device_and_empty_shapes(monkeypatch, kernel):
 @pytest.mark.parametrize("encoder", ["legacy", "batch"])
 @pytest.mark.parametrize("kernel", ["mm", "bmm"])
 def test_matrix_ablation_keeps_original_normalization_shapes(monkeypatch, encoder, kernel):
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_ENCODER", encoder)
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_MATRIX_KERNEL", kernel)
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_ENCODER", encoder)
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_MATRIX_KERNEL", kernel)
     calls = []
     values = {"a": [1.0, 0.25], "b": [0.2, 1.0], "c": [0.5, 0.5]}
 
@@ -212,19 +212,19 @@ def test_packed_host_reductions_preserve_values_and_transfer_once(monkeypatch, d
 
 
 def test_ablation_switches_reject_misspellings(monkeypatch):
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_ENCODER", "batched")
-    with pytest.raises(ValueError, match="EXACT_PAIR_CONTEXT_ENCODER"):
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_ENCODER", "batched")
+    with pytest.raises(ValueError, match="TRACE_PAIR_CONTEXT_ENCODER"):
         execution_options()
 
 
 @pytest.mark.parametrize(
-    "flag", ["EXACT_PAIR_CONTEXT_BATCHING", "EXACT_ENCODER_STABLE_TOKENIZER_IDENTITY"]
+    "flag", ["TRACE_PAIR_CONTEXT_BATCHING", "TRACE_ENCODER_STABLE_TOKENIZER_IDENTITY"]
 )
 def test_direct_evidence_helpers_enforce_qualification_admission(monkeypatch, flag):
     monkeypatch.setenv(flag, "1")
-    monkeypatch.setenv("EXACT_PAIR_CONTEXT_ENCODER", "batch")
-    monkeypatch.setenv("EXACT_EXPERIMENT_ROLE", "reporting")
-    monkeypatch.setenv("EXACT_PRIMITIVE_NAMESPACE", "scientific")
+    monkeypatch.setenv("TRACE_PAIR_CONTEXT_ENCODER", "batch")
+    monkeypatch.setenv("TRACE_EXPERIMENT_ROLE", "reporting")
+    monkeypatch.setenv("TRACE_PRIMITIVE_NAMESPACE", "scientific")
     scorer = SimpleNamespace(_prepared_evidence_result=("hierarchy", {"score": 1.0}))
 
     def job():

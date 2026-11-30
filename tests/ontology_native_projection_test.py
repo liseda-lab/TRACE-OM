@@ -11,11 +11,11 @@ import pyowl2vec_star_projector.native as upstream_native
 import pyowl_core
 import pytest
 
-import exact.ontology.native_projection as native
-from exact.core.entities.configs.config import ProjectorConfig
-from exact.io.sources.csv_kg import CsvKgSource
-from exact.ontology import load_ontology
-from exact.ontology.projection import ProjectorSettings, SharedProjectionAdapter
+import trace_om.ontology.native_projection as native
+from trace_om.core.entities.configs.config import ProjectorConfig
+from trace_om.io.sources.csv_kg import CsvKgSource
+from trace_om.ontology import load_ontology
+from trace_om.ontology.projection import ProjectorSettings, SharedProjectionAdapter
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

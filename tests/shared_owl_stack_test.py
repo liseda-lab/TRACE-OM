@@ -7,15 +7,15 @@ import pyowl2vec_star_projector as shared_projector
 import pyowl_core
 import pytest
 
-import exact.ontology.versions as versions_module
-from exact.ontology import OwlOntologySource, load_ontology
-from exact.ontology.projection import (
+import trace_om.ontology.versions as versions_module
+from trace_om.ontology import OwlOntologySource, load_ontology
+from trace_om.ontology.projection import (
     ProjectorSettings,
     cache_key,
     encoded_contract_identity,
     projector_cache_identity,
 )
-from exact.ontology.reasoning import reasoner_cache_identity
+from trace_om.ontology.reasoning import reasoner_cache_identity
 
 FIXTURE = Path(__file__).parent / "fixtures" / "ontologies" / "mini_src.owl"
 _UNMAPPABLE_RDF = b"""<?xml version="1.0"?>
@@ -131,7 +131,7 @@ def test_strict_rdf_mapping_failure_never_constructs_an_exact_source(monkeypatch
     def reject_partial_source(*_args, **_kwargs):
         nonlocal constructed
         constructed = True
-        raise AssertionError("a partial RDF document reached Exact ontology consumers")
+        raise AssertionError("a partial RDF document reached TRACE-OM ontology consumers")
 
     monkeypatch.setattr(OwlOntologySource, "__init__", reject_partial_source)
 
@@ -467,7 +467,7 @@ def test_reasoner_cache_identity_uses_public_consumer_compiler_schemas(monkeypat
 def test_reasoner_cache_identity_keeps_missing_extras_import_free(monkeypatch):
     import importlib.metadata
 
-    import exact.ontology.reasoning as reasoning
+    import trace_om.ontology.reasoning as reasoning
 
     def missing_distribution(_name):
         raise importlib.metadata.PackageNotFoundError

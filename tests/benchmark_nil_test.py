@@ -16,16 +16,16 @@ import pandas as pd
 import pytest
 
 
-from exact.impl.models.selector.fitting import safe_training_labels
+from trace_om.impl.models.selector.fitting import safe_training_labels
 
 
-from exact.impl.models.selector.nil_head import (
+from trace_om.impl.models.selector.nil_head import (
     fit_nil_artifact,
     source_decision_records,
 )
 
 
-from exact.utils.provenance import sha256_file
+from trace_om.utils.provenance import sha256_file
 
 
 from tests.grouped_fitting_test import TinyDataset, TinyScorer, selector, tiny_runner

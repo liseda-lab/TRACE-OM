@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from exact.core.entities.evaluation import EvaluationRequest
-from exact.impl.evaluators import bioml
+from trace_om.core.entities.evaluation import EvaluationRequest
+from trace_om.impl.evaluators import bioml
 
 
 class FakeBioMLApi:
@@ -72,5 +72,5 @@ def test_missing_optional_dependency_has_actionable_message(monkeypatch) -> None
 
     monkeypatch.setattr(bioml.importlib, "import_module", missing)
 
-    with pytest.raises(bioml.BioMLDependencyError, match=r"exact-om\[bioml-eval\]"):
+    with pytest.raises(bioml.BioMLDependencyError, match=r'python -m pip install "\.\[bioml-eval\]"'):
         bioml._load_bioml_api()

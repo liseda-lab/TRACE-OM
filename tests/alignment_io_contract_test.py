@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from exact.core.contracts import alignment_io
+from trace_om.core.contracts import alignment_io
 
 
 def test_relation_typer_contract_forwards_semantic_options(monkeypatch) -> None:

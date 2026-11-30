@@ -1,10 +1,10 @@
 import json
 from pathlib import Path
 
-from exact.core.actions.evaluation import EvaluationAction
-from exact.impl.evaluators import bioml
-from exact.utils.provenance import sha256_file
-from exact.utils.timing import TimingLedger
+from trace_om.core.actions.evaluation import EvaluationAction
+from trace_om.impl.evaluators import bioml
+from trace_om.utils.provenance import sha256_file
+from trace_om.utils.timing import TimingLedger
 
 
 def _write_global(path: Path, rows: list[tuple[str, str, float]]) -> None:

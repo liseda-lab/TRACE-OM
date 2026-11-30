@@ -4,7 +4,7 @@ import sys
 import types
 from pathlib import Path
 
-from exact.core.contracts.knowledge import KnowledgeSource
+from trace_om.core.contracts.knowledge import KnowledgeSource
 
 FIXTURES = Path(__file__).parent / "fixtures" / "ontologies"
 
@@ -13,7 +13,7 @@ def _load_base_module(monkeypatch):
     sentence_transformers = types.ModuleType("sentence_transformers")
     sentence_transformers.SentenceTransformer = object
     monkeypatch.setitem(sys.modules, "sentence_transformers", sentence_transformers)
-    path = Path(__file__).parents[1] / "exact" / "impl" / "datasets" / "base.py"
+    path = Path(__file__).parents[1] / "trace_om" / "impl" / "datasets" / "base.py"
     spec = importlib.util.spec_from_file_location("_exact_dataset_base_smoke", path)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)

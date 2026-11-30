@@ -6,8 +6,8 @@ from typing import Any
 
 import torch
 
-from exact.impl.datasets import contextgraph as contextgraph_module
-from exact.impl.datasets.contextgraph import ContextDataset
+from trace_om.impl.datasets import contextgraph as contextgraph_module
+from trace_om.impl.datasets.contextgraph import ContextDataset
 
 
 class _TokenizerFactory:

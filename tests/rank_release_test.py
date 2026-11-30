@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from exact.delivery.cli.rank import main, read_queries
+from trace_om.delivery.cli.rank import main, read_queries
 
 
 def frame(sources):

@@ -5,12 +5,12 @@ from copy import deepcopy
 
 import pytest
 
-from exact.impl.models.selector.llm_learning import (
+from trace_om.impl.models.selector.llm_learning import (
     EXEMPLAR_RENDERING,
     _compact_exemplars,
     _exemplar_evidence,
 )
-from exact.llm.prompt_budget import PromptBudgetError
+from trace_om.llm.prompt_budget import PromptBudgetError
 
 
 class FixtureTokenizer:

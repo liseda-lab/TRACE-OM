@@ -15,20 +15,20 @@ import pytest
 import sys
 
 pytestmark = pytest.mark.skipif(
-    sys.version_info < (3, 11), reason="Exact Explain requires Python 3.11+ SQLite limits"
+    sys.version_info < (3, 11), reason="TRACE-OM explanation interface requires Python 3.11+ SQLite limits"
 )
 
 from fastapi.testclient import TestClient
 
-from exact_inspect.artifacts import (
+from trace_om_inspect.artifacts import (
     BundleLibrary,
     atomic_json,
     export_archive,
     publish_bundle,
 )
-from exact_inspect.contracts import DomainError, canonical_hash, file_hash
-from exact_inspect.decisions import DecisionStore
-from exact_inspect.service import create_prepared_app
+from trace_om_inspect.contracts import DomainError, canonical_hash, file_hash
+from trace_om_inspect.decisions import DecisionStore
+from trace_om_inspect.service import create_prepared_app
 
 
 def package(tmp_path, name):
@@ -58,7 +58,7 @@ def test_owned_copy_metadata_delete_and_active_selection(tmp_path, monkeypatch):
         raise AssertionError("Metadata must not load artifact data")
 
     with monkeypatch.context() as isolated:
-        isolated.setattr("exact_inspect.artifacts.validate_bundle", forbidden)
+        isolated.setattr("trace_om_inspect.artifacts.validate_bundle", forbidden)
         metadata = client.get(endpoint).json()
         assert metadata["counts"]["artifacts"] == 1
         assert metadata["artifact_bytes"] > 0
@@ -95,7 +95,7 @@ def test_deletion_denies_upload_read_lease_links_mounts_and_external_copies(tmp_
         library.remove(imported.package_id)
     (root / "external").unlink()
     with monkeypatch.context() as isolated:
-        isolated.setattr("exact_inspect.artifacts.os.path.ismount", lambda path: Path(path) == root)
+        isolated.setattr("trace_om_inspect.artifacts.os.path.ismount", lambda path: Path(path) == root)
         with pytest.raises(DomainError, match="mounted"):
             library.remove(imported.package_id)
     # A package manually placed in the library is not evidence of importer ownership.
@@ -258,10 +258,10 @@ assert lib.sqlite3_shutdown() == 0
 assert lib.sqlite3_config(17, int(sys.argv[2])) == 0
 assert lib.sqlite3_initialize() == 0
 import pyowl_core as core
-from exact_inspect.context import build_context_package, OntologyContext
-from exact_inspect.context_export import export_policy_context
-from exact_inspect.contracts import VisibilityPolicy, file_hash, EntityRef, DomainError
-import exact_inspect.context_export as exporter
+from trace_om_inspect.context import build_context_package, OntologyContext
+from trace_om_inspect.context_export import export_policy_context
+from trace_om_inspect.contracts import VisibilityPolicy, file_hash, EntityRef, DomainError
+import trace_om_inspect.context_export as exporter
 root = Path(sys.argv[1]) / 'space café #?'
 context = build_context_package(core.load_snapshot(b'Ontology(<urn:o> Declaration(Class(<urn:A>)) Declaration(Class(<urn:B>)) SubClassOf(<urn:A> <urn:B>))'), root / 'source')
 before = file_hash(context.database)

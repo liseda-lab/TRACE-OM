@@ -4,9 +4,9 @@ from pathlib import Path
 
 import torch
 
-from exact.core.contracts.model import IModel
-from exact.core.entities.configs.dataset import DatasetMask
-from exact.impl.trainer import SemanticAlignmentRunner
+from trace_om.core.contracts.model import IModel
+from trace_om.core.entities.configs.dataset import DatasetMask
+from trace_om.impl.trainer import SemanticAlignmentRunner
 
 
 class FixtureDataset:

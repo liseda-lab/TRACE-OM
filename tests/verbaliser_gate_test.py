@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 import torch
 
-from exact.impl.datasets.contextgraph import ContextDataset
-from exact.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
+from trace_om.impl.datasets.contextgraph import ContextDataset
+from trace_om.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
 
 
 class _RelationGraph:
@@ -47,7 +47,7 @@ def _difference(scorer):
 
 
 def test_decision_gate_off_still_uses_and_caches_relation_templates(tmp_path, monkeypatch):
-    monkeypatch.setenv("EXACT_EXPERIMENT_MODE", "1")
+    monkeypatch.setenv("TRACE_EXPERIMENT_MODE", "1")
     dataset, scorer = _components(tmp_path)
     requests = []
 
@@ -76,7 +76,7 @@ def test_decision_gate_off_still_uses_and_caches_relation_templates(tmp_path, mo
 
 
 def test_relation_template_failure_propagates_with_decision_gate_off(tmp_path, monkeypatch):
-    monkeypatch.setenv("EXACT_EXPERIMENT_MODE", "1")
+    monkeypatch.setenv("TRACE_EXPERIMENT_MODE", "1")
     dataset, scorer = _components(tmp_path)
 
     def unauthorized(**kwargs):

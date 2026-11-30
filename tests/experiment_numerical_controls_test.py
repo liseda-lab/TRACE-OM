@@ -6,9 +6,9 @@ from itertools import permutations
 import pytest
 import torch
 
-from exact.core.entities.mappings.entity import EntityMapping
-from exact.impl.extraction import extract_global_alignment
-from exact.impl.models.selector.llm_gate import select_inference_gate_artifact
+from trace_om.core.entities.mappings.entity import EntityMapping
+from trace_om.impl.extraction import extract_global_alignment
+from trace_om.impl.models.selector.llm_gate import select_inference_gate_artifact
 from tests.pair_adaptive_experiments_test import _scorer, _TinyDataset
 
 

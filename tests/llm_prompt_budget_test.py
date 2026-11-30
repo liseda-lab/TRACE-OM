@@ -9,9 +9,9 @@ from types import SimpleNamespace
 import httpx
 import pytest
 
-from exact.llm import prompt_budget as budget
-from exact.llm.ledger import RequestLedger
-from exact.llm.routing import LLMProfile, OpenRouterClient
+from trace_om.llm import prompt_budget as budget
+from trace_om.llm.ledger import RequestLedger
+from trace_om.llm.routing import LLMProfile, OpenRouterClient
 
 
 class Tokenizer:
@@ -34,13 +34,13 @@ def clean_environment(monkeypatch):
     for name in (
         budget.POLICY_PATH_ENV,
         budget.POLICY_SHA256_ENV,
-        "EXACT_EXPERIMENT_MODE",
-        "EXACT_OPENROUTER_LEDGER_DIR",
-        "EXACT_OPENROUTER_RETRY_UNKNOWN",
-        "EXACT_OPENROUTER_REQUEST_CAP",
-        "EXACT_OPENROUTER_TOKEN_CAP",
-        "EXACT_HOSTED_SPENDING_POLICY_PATH",
-        "EXACT_HOSTED_SPENDING_POLICY_SHA256",
+        "TRACE_EXPERIMENT_MODE",
+        "TRACE_OPENROUTER_LEDGER_DIR",
+        "TRACE_OPENROUTER_RETRY_UNKNOWN",
+        "TRACE_OPENROUTER_REQUEST_CAP",
+        "TRACE_OPENROUTER_TOKEN_CAP",
+        "TRACE_HOSTED_SPENDING_POLICY_PATH",
+        "TRACE_HOSTED_SPENDING_POLICY_SHA256",
     ):
         monkeypatch.delenv(name, raising=False)
 
@@ -118,7 +118,7 @@ def setup_client(tmp_path, monkeypatch, *, ledger):
 
 def test_policy_is_optional_only_outside_experiments(monkeypatch):
     assert budget.load_prompt_budget_policy() is None
-    monkeypatch.setenv("EXACT_EXPERIMENT_MODE", "1")
+    monkeypatch.setenv("TRACE_EXPERIMENT_MODE", "1")
     with pytest.raises(budget.PromptBudgetError, match="path and SHA256"):
         budget.load_prompt_budget_policy()
 
@@ -301,7 +301,7 @@ def test_all_roles_reject_before_transmission_and_attempts(
 
 @pytest.mark.parametrize("ledger", [False, True])
 def test_strict_missing_policy_rejects_even_without_ledger(tmp_path, monkeypatch, profile, ledger):
-    monkeypatch.setenv("EXACT_EXPERIMENT_MODE", "1")
+    monkeypatch.setenv("TRACE_EXPERIMENT_MODE", "1")
     client = setup_client(tmp_path, monkeypatch, ledger=ledger)
     monkeypatch.setattr(client._client, "request", lambda **kwargs: pytest.fail("No transmission"))
     try:
@@ -434,7 +434,7 @@ def test_admitted_retry_reuses_exact_validated_bytes(
 
 def test_strict_cache_replay_survives_missing_policy(tmp_path, monkeypatch, profile, tokenizer):
     policy(tmp_path, monkeypatch)
-    monkeypatch.setenv("EXACT_EXPERIMENT_MODE", "1")
+    monkeypatch.setenv("TRACE_EXPERIMENT_MODE", "1")
     client = setup_client(tmp_path, monkeypatch, ledger=True)
     calls = []
     monkeypatch.setattr(

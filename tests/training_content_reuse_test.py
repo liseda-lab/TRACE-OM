@@ -8,8 +8,8 @@ from types import MethodType
 import pandas as pd
 import pytest
 
-from exact.runtime.numerical_cache import training_content_contract
-from exact.impl.models.selector.feature_contract import SPECIFICITY_FEATURES
+from trace_om.runtime.numerical_cache import training_content_contract
+from trace_om.impl.models.selector.feature_contract import SPECIFICITY_FEATURES
 from tests.grouped_fitting_test import (
     TinyDataset,
     TinyScorer,
@@ -63,7 +63,7 @@ def test_template_preparation_failure_is_not_hidden_as_a_cache_miss(tmp_path, mo
         training_content_contract(model, prepare_templates=True)
 
 
-@pytest.mark.parametrize("setting", ["EXACT_ENCODER_CUDA_GRAPHS", "EXACT_PAIR_CONTEXT_TEXT_BATCH"])
+@pytest.mark.parametrize("setting", ["TRACE_ENCODER_CUDA_GRAPHS", "TRACE_PAIR_CONTEXT_TEXT_BATCH"])
 def test_training_contract_keeps_encoder_execution_and_anchor_dependencies(
     tmp_path, monkeypatch, setting
 ):

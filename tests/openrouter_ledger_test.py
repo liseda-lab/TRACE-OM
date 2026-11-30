@@ -8,16 +8,16 @@ import sqlite3
 import httpx
 import pytest
 
-from exact.llm.ledger import RequestLedger, request_identity
-from exact.llm.routing import LLMProfile, LLMRouter, OpenRouterClient
+from trace_om.llm.ledger import RequestLedger, request_identity
+from trace_om.llm.routing import LLMProfile, LLMRouter, OpenRouterClient
 
 
 @pytest.fixture(autouse=True)
 def isolated_fake_transport(monkeypatch):
     # These tests replace the wire transport and exercise paid-attempt accounting.
     # A process-wide zero allowance must not prohibit their synthetic requests.
-    monkeypatch.delenv("EXACT_OPENROUTER_REQUEST_CAP", raising=False)
-    monkeypatch.delenv("EXACT_OPENROUTER_TOKEN_CAP", raising=False)
+    monkeypatch.delenv("TRACE_OPENROUTER_REQUEST_CAP", raising=False)
+    monkeypatch.delenv("TRACE_OPENROUTER_TOKEN_CAP", raising=False)
     def no_network(*args, **kwargs):
         raise AssertionError("Test attempted an unmocked HTTP request")
     monkeypatch.setattr(httpx.Client, "request", no_network)
@@ -55,7 +55,7 @@ def call(client, profile, **kwargs):
 def test_completed_requests_replay_after_relocation_without_credentials(tmp_path, monkeypatch):
     client, profile = setup_client(tmp_path, monkeypatch)
     ticks = iter((100.0, 101.25))
-    monkeypatch.setattr("exact.llm.routing.monotonic", lambda: next(ticks))
+    monkeypatch.setattr("trace_om.llm.routing.monotonic", lambda: next(ticks))
     calls = []
     raw = {
         "model": profile.model,
@@ -91,7 +91,7 @@ def test_unknown_delivery_is_retained_and_explicit_retry_has_separate_attempt(
 ):
     client, profile = setup_client(tmp_path, monkeypatch)
     ticks = iter((100.0, 102.75, 200.0, 200.125))
-    monkeypatch.setattr("exact.llm.routing.monotonic", lambda: next(ticks))
+    monkeypatch.setattr("trace_om.llm.routing.monotonic", lambda: next(ticks))
     calls = []
 
     def timeout(**kwargs):
@@ -139,7 +139,7 @@ def test_raw_response_commits_before_parser_failure(tmp_path, monkeypatch):
 def test_http_retries_record_each_raw_response_and_usage(tmp_path, monkeypatch):
     client, profile = setup_client(tmp_path, monkeypatch)
     ticks = iter((10.0, 10.25, 50.0, 51.5))
-    monkeypatch.setattr("exact.llm.routing.monotonic", lambda: next(ticks))
+    monkeypatch.setattr("trace_om.llm.routing.monotonic", lambda: next(ticks))
     responses = iter([response({"error": "busy"}, 429), response({"choices": []})])
     monkeypatch.setattr(client._client, "request", lambda **kw: next(responses))
     call(client, profile)
@@ -191,9 +191,9 @@ def test_duplicate_sender_and_completed_checksum_validation(tmp_path):
 def test_experiment_mode_disables_profile_fallback_and_checks_response_identity(
     tmp_path, monkeypatch
 ):
-    monkeypatch.setenv("EXACT_EXPERIMENT_MODE", "1")
+    monkeypatch.setenv("TRACE_EXPERIMENT_MODE", "1")
     # This test isolates response identity; prompt admission has its own boundary tests.
-    monkeypatch.setattr("exact.llm.routing.validate_prompt_budget", lambda *args, **kwargs: {})
+    monkeypatch.setattr("trace_om.llm.routing.validate_prompt_budget", lambda *args, **kwargs: {})
     local = LLMRouter(
         llm_profiles={"local": {"backend": "local_hf", "model": "model"}},
         llm_routing={"default_profile": "local"},
@@ -214,8 +214,8 @@ def test_experiment_mode_disables_profile_fallback_and_checks_response_identity(
 
 def test_request_budget_stops_before_wire_but_allows_cached_replay(tmp_path, monkeypatch):
     client, profile = setup_client(tmp_path, monkeypatch)
-    monkeypatch.setenv("EXACT_OPENROUTER_REQUEST_CAP", "1")
-    monkeypatch.setenv("EXACT_OPENROUTER_TOKEN_CAP", "10000")
+    monkeypatch.setenv("TRACE_OPENROUTER_REQUEST_CAP", "1")
+    monkeypatch.setenv("TRACE_OPENROUTER_TOKEN_CAP", "10000")
     calls = []
     raw = {
         "model": profile.model,
@@ -235,8 +235,8 @@ def test_unknown_delivery_keeps_reserved_tokens_and_concurrent_claims_share_cap(
 ):
     from concurrent.futures import ThreadPoolExecutor
 
-    monkeypatch.setenv("EXACT_OPENROUTER_REQUEST_CAP", "1")
-    monkeypatch.setenv("EXACT_OPENROUTER_TOKEN_CAP", "10000")
+    monkeypatch.setenv("TRACE_OPENROUTER_REQUEST_CAP", "1")
+    monkeypatch.setenv("TRACE_OPENROUTER_TOKEN_CAP", "10000")
     ledger = RequestLedger(tmp_path)
     keys = [
         ledger.plan({"payload": {"max_tokens": 5, "messages": [{"content": str(i)}]}})
@@ -256,8 +256,8 @@ def test_unknown_delivery_keeps_reserved_tokens_and_concurrent_claims_share_cap(
     ledger.unknown(key, number, "test ambiguous transmission")
     with sqlite3.connect(ledger.path) as db:
         reserved = db.execute("SELECT tokens FROM reservations").fetchone()[0]
-    monkeypatch.setenv("EXACT_OPENROUTER_REQUEST_CAP", "2")
-    monkeypatch.setenv("EXACT_OPENROUTER_TOKEN_CAP", str(reserved + 1))
+    monkeypatch.setenv("TRACE_OPENROUTER_REQUEST_CAP", "2")
+    monkeypatch.setenv("TRACE_OPENROUTER_TOKEN_CAP", str(reserved + 1))
     with pytest.raises(ValueError, match="token budget exhausted before transmission"):
         ledger.sent(key, retry_unknown=True)
     with sqlite3.connect(ledger.path) as db:
@@ -318,7 +318,7 @@ def test_legacy_ledger_migration_preserves_raw_cache_and_unknown_timing(tmp_path
 def test_interrupted_wire_keeps_measured_unknown_attempt(tmp_path, monkeypatch):
     client, profile = setup_client(tmp_path, monkeypatch)
     ticks = iter((4.0, 6.0))
-    monkeypatch.setattr("exact.llm.routing.monotonic", lambda: next(ticks))
+    monkeypatch.setattr("trace_om.llm.routing.monotonic", lambda: next(ticks))
 
     def interrupted(**kwargs):
         raise KeyboardInterrupt()

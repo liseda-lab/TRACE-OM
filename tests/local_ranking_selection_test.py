@@ -8,11 +8,11 @@ import pandas as pd
 import pytest
 import torch
 
-from exact.core.contracts.model import IModel
-from exact.core.entities.configs.dataset import DatasetMask
-from exact.impl.models.selector import CandidateSetSelector
-from exact.impl.models.selector.feature_contract import feature_contract
-from exact.impl.trainer import SemanticAlignmentRunner
+from trace_om.core.contracts.model import IModel
+from trace_om.core.entities.configs.dataset import DatasetMask
+from trace_om.impl.models.selector import CandidateSetSelector
+from trace_om.impl.models.selector.feature_contract import feature_contract
+from trace_om.impl.trainer import SemanticAlignmentRunner
 
 
 def _frame():
@@ -274,8 +274,8 @@ def test_baseline_runner_threshold_is_global_only(tmp_path, local):
 
 
 def test_local_ties_follow_iri_order_after_writer_and_evaluation_join(tmp_path):
-    from exact.core.actions.evaluation import materialize_local_ranking_inputs
-    from exact.io.writers.tsv import LocalTsvWriter
+    from trace_om.core.actions.evaluation import materialize_local_ranking_inputs
+    from trace_om.io.writers.tsv import LocalTsvWriter
 
     selector = _fitted(tmp_path)
     pool, reference = tmp_path / "pool.tsv", tmp_path / "reference.tsv"

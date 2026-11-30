@@ -10,16 +10,16 @@ import pytest
 import torch
 
 
-from exact.core.entities.graph import Edge
+from trace_om.core.entities.graph import Edge
 
 
-from exact.core.entities.kinds import EntityKind
+from trace_om.core.entities.kinds import EntityKind
 
 
-from exact.impl.datasets.pair_adaptive_context import PairAdaptiveContextDataset
+from trace_om.impl.datasets.pair_adaptive_context import PairAdaptiveContextDataset
 
 
-from exact.impl.graph_controls import remove_hierarchy, shuffle_relations
+from trace_om.impl.graph_controls import remove_hierarchy, shuffle_relations
 
 
 from tests.pair_adaptive_experiments_test import _scorer

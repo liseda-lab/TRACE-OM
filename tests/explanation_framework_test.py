@@ -11,12 +11,12 @@ import pytest
 import sys
 
 pytestmark = pytest.mark.skipif(
-    sys.version_info < (3, 11), reason="Exact Explain requires Python 3.11+ SQLite limits"
+    sys.version_info < (3, 11), reason="TRACE-OM explanation interface requires Python 3.11+ SQLite limits"
 )
 
 from fastapi.testclient import TestClient
 
-from exact_inspect.artifacts import (
+from trace_om_inspect.artifacts import (
     BoundedCache,
     BundleLibrary,
     atomic_json,
@@ -24,7 +24,7 @@ from exact_inspect.artifacts import (
     publish_bundle,
     validate_bundle,
 )
-from exact_inspect.contracts import (
+from trace_om_inspect.contracts import (
     DomainError,
     EntityRef,
     Page,
@@ -34,13 +34,13 @@ from exact_inspect.contracts import (
     decode_cursor,
     encode_cursor,
 )
-from exact_inspect.generation import (
+from trace_om_inspect.generation import (
     ExplanationJobs,
     GenerationProfile,
     comparison_packet,
     entity_packet,
 )
-from exact_inspect.preparation import (
+from trace_om_inspect.preparation import (
     ExecutionLock,
     InputBinding,
     OntologyBinding,
@@ -49,7 +49,7 @@ from exact_inspect.preparation import (
     stage_identity,
     stage_readiness,
 )
-from exact_inspect.service import create_prepared_app
+from trace_om_inspect.service import create_prepared_app
 
 
 def _entity(iri="urn:test:source", ontology="sha256:" + "a" * 64):
@@ -215,7 +215,7 @@ def test_unknown_citations_and_unsupported_paraphrase_never_become_approved(tmp_
 
 
 def test_response_saved_replays_after_validation_crash_and_copy(tmp_path, monkeypatch):
-    import exact_inspect.generation as generation
+    import trace_om_inspect.generation as generation
 
     packet, calls = _packet(), []
     profile = GenerationProfile(name="test", model="fixture/model")
@@ -338,14 +338,14 @@ def test_hosted_profiles_have_no_import_and_local_import_is_inert(tmp_path):
 
 def test_serve_imports_no_training_or_ontology_runtime(tmp_path):
     package = _bundle(tmp_path / "package")
-    code = "from exact_inspect.service import create_prepared_app; import sys; from pathlib import Path; create_prepared_app(Path(sys.argv[1])); assert not any(x in sys.modules for x in ['torch','transformers','pyowl_core','sentence_transformers'])"
+    code = "from trace_om_inspect.service import create_prepared_app; import sys; from pathlib import Path; create_prepared_app(Path(sys.argv[1])); assert not any(x in sys.modules for x in ['torch','transformers','pyowl_core','sentence_transformers'])"
     subprocess.run([sys.executable, "-c", code, str(package)], check=True)
 
 
 def test_stage_locks_and_selective_repair_do_not_require_future_bindings(tmp_path):
     source = tmp_path / "source.owl"
     source.write_text("bytes")
-    from exact_inspect.contracts import file_hash
+    from trace_om_inspect.contracts import file_hash
 
     ontology = OntologyBinding(
         name="source", root=InputBinding(path=str(source), sha256=file_hash(source), size=5)
@@ -375,7 +375,7 @@ def test_stage_locks_and_selective_repair_do_not_require_future_bindings(tmp_pat
 def test_completed_stage_relocates_and_corruption_fails_closed(tmp_path):
     source = tmp_path / "source.owl"
     source.write_text("fixture")
-    from exact_inspect.contracts import file_hash
+    from trace_om_inspect.contracts import file_hash
 
     lock = ExecutionLock(
         design_revision="synthetic",

@@ -50,7 +50,7 @@ export function EvidenceList({
     <div className="evidence-list">
       <div className="evidence-toolbar">
         <p className="muted">
-          {items.length} {items.length === 1 ? "feature" : "features"} Exact used for this pair{state.data.status === "partial" && state.data.total ? ` (of ${state.data.total} recorded)` : ""}{synthetic ? " · invented practice examples" : ""}.
+          {items.length} {items.length === 1 ? "feature" : "features"} TRACE-OM used for this pair{state.data.status === "partial" && state.data.total ? ` (of ${state.data.total} recorded)` : ""}{synthetic ? " · invented practice examples" : ""}.
         </p>
         <label className="check">
           <input type="checkbox" checked={weights} onChange={(event) => setWeights(event.target.checked)} />

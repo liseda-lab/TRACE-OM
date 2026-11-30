@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from exact.impl.models.selector import CandidateSetSelector
+from trace_om.impl.models.selector import CandidateSetSelector
 
 
 def _linear(values, model):

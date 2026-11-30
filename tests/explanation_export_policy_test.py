@@ -11,14 +11,14 @@ import pytest
 import sys
 
 pytestmark = pytest.mark.skipif(
-    sys.version_info < (3, 11), reason="Exact Explain requires Python 3.11+ SQLite limits"
+    sys.version_info < (3, 11), reason="TRACE-OM explanation interface requires Python 3.11+ SQLite limits"
 )
 
 
-from exact_inspect.context import build_context_package
-from exact_inspect.context_export import export_policy_context
-from exact_inspect.context_semantics import decode_payload
-from exact_inspect.contracts import DomainError, EntityRef, VisibilityPolicy, file_hash
+from trace_om_inspect.context import build_context_package
+from trace_om_inspect.context_export import export_policy_context
+from trace_om_inspect.context_semantics import decode_payload
+from trace_om_inspect.contracts import DomainError, EntityRef, VisibilityPolicy, file_hash
 
 OWL = b"""Ontology(<urn:policy-fixture>
 Declaration(Class(<urn:A>)) Declaration(Class(<urn:B>))
@@ -127,7 +127,7 @@ def test_original_fact_ids_survive_physical_filtering(context, tmp_path):
 
 
 def test_portable_derivative_provenance_preserves_pins_without_private_notes(tmp_path):
-    from exact_inspect.contracts import canonical_hash
+    from trace_om_inspect.contracts import canonical_hash
 
     derivation = {
         "source": {"path": "/private/original.owl", "sha256": "a" * 64},

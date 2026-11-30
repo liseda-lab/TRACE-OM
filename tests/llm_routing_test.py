@@ -2,7 +2,7 @@ import json
 
 import httpx
 
-from exact.utils.llm_routing import (
+from trace_om.utils.llm_routing import (
     DEFAULT_OPENROUTER_KEY_PATH,
     LLMProfile,
     LLMRouter,
@@ -13,7 +13,7 @@ from exact.utils.llm_routing import (
     parse_structured_json,
     split_completion_choices,
 )
-from exact.utils.timing import load_recorded_timings, update_recorded_timings
+from trace_om.utils.timing import load_recorded_timings, update_recorded_timings
 
 
 def test_parse_structured_json_extracts_embedded_object():
@@ -241,7 +241,7 @@ def test_router_falls_back_to_local_when_key_missing(monkeypatch):
     )
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     monkeypatch.setattr(router.hosted, "_prompt_key_path", lambda env_name: None)
-    monkeypatch.setattr("exact.utils.llm_routing._read_key_file", lambda path: None)
+    monkeypatch.setattr("trace_om.utils.llm_routing._read_key_file", lambda path: None)
     resolved = router.resolve_task("decision", require_logprobs=True)
     assert resolved.backend == "local_hf"
     assert resolved.fallback_triggered is True
@@ -281,7 +281,7 @@ def test_router_uses_default_key_path_before_prompt(monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     monkeypatch.setattr(router.hosted, "_prompt_key_path", lambda env_name: None)
     monkeypatch.setattr(
-        "exact.utils.llm_routing._read_key_file",
+        "trace_om.utils.llm_routing._read_key_file",
         lambda path: "default-file-key" if path == DEFAULT_OPENROUTER_KEY_PATH else None,
     )
     resolved = router.resolve_task("summary")

@@ -6,25 +6,25 @@ import sqlite3
 import httpx
 import pytest
 
-from exact.llm import routing
-from exact.llm.ledger import RequestLedger
-from exact.llm.prompt_budget import PromptBudgetError
-from exact.llm.routing import HostedCacheOnlyError, LLMProfile, OpenRouterClient
+from trace_om.llm import routing
+from trace_om.llm.ledger import RequestLedger
+from trace_om.llm.prompt_budget import PromptBudgetError
+from trace_om.llm.routing import HostedCacheOnlyError, LLMProfile, OpenRouterClient
 
 
 @pytest.fixture(autouse=True)
 def clean_environment(monkeypatch):
     for name in (
-        "EXACT_HOSTED_CACHE_ONLY",
-        "EXACT_EXPERIMENT_MODE",
-        "EXACT_OPENROUTER_LEDGER_DIR",
-        "EXACT_OPENROUTER_RETRY_UNKNOWN",
-        "EXACT_OPENROUTER_REQUEST_CAP",
-        "EXACT_OPENROUTER_TOKEN_CAP",
-        "EXACT_HOSTED_SPENDING_POLICY_PATH",
-        "EXACT_HOSTED_SPENDING_POLICY_SHA256",
-        "EXACT_LLM_PROMPT_POLICY_PATH",
-        "EXACT_LLM_PROMPT_POLICY_SHA256",
+        "TRACE_HOSTED_CACHE_ONLY",
+        "TRACE_EXPERIMENT_MODE",
+        "TRACE_OPENROUTER_LEDGER_DIR",
+        "TRACE_OPENROUTER_RETRY_UNKNOWN",
+        "TRACE_OPENROUTER_REQUEST_CAP",
+        "TRACE_OPENROUTER_TOKEN_CAP",
+        "TRACE_HOSTED_SPENDING_POLICY_PATH",
+        "TRACE_HOSTED_SPENDING_POLICY_SHA256",
+        "TRACE_LLM_PROMPT_POLICY_PATH",
+        "TRACE_LLM_PROMPT_POLICY_SHA256",
     ):
         monkeypatch.delenv(name, raising=False)
 
@@ -117,13 +117,13 @@ def test_cached_success_replays_without_new_charges_or_credentials(
 ):
     client.ledger_dir = tmp_path / "ledger"
     ledger = RequestLedger(client.ledger_dir)
-    monkeypatch.setenv("EXACT_OPENROUTER_TOKEN_CAP", "10000")
+    monkeypatch.setenv("TRACE_OPENROUTER_TOKEN_CAP", "10000")
     _, reply = seed(ledger, profile, endpoint, strict=strict)
     before = snapshot(ledger)
     usage_before = ledger.summary()
-    monkeypatch.setenv("EXACT_HOSTED_CACHE_ONLY", "1")
+    monkeypatch.setenv("TRACE_HOSTED_CACHE_ONLY", "1")
     if strict:
-        monkeypatch.setenv("EXACT_EXPERIMENT_MODE", "1")
+        monkeypatch.setenv("TRACE_EXPERIMENT_MODE", "1")
     prohibit_paid_boundary(client, monkeypatch)
     assert invoke(client, profile, endpoint) == reply
     assert snapshot(ledger) == before
@@ -139,7 +139,7 @@ def test_cache_miss_and_no_ledger_fail_before_any_paid_boundary(
     if with_ledger:
         client.ledger_dir = tmp_path / "ledger"
         ledger = RequestLedger(client.ledger_dir)
-    monkeypatch.setenv("EXACT_HOSTED_CACHE_ONLY", "1")
+    monkeypatch.setenv("TRACE_HOSTED_CACHE_ONLY", "1")
     prohibit_paid_boundary(client, monkeypatch)
     with pytest.raises(HostedCacheOnlyError, match="[Cc]ached-only") as error:
         invoke(client, profile, endpoint, text="unseen")
@@ -154,11 +154,11 @@ def test_non_successful_history_never_retries_and_keeps_original_charges(
 ):
     client.ledger_dir = tmp_path / "ledger"
     ledger = RequestLedger(client.ledger_dir)
-    monkeypatch.setenv("EXACT_OPENROUTER_TOKEN_CAP", "10000")
+    monkeypatch.setenv("TRACE_OPENROUTER_TOKEN_CAP", "10000")
     seed(ledger, profile, "chat/completions", state=state)
     before = snapshot(ledger)
-    monkeypatch.setenv("EXACT_HOSTED_CACHE_ONLY", "1")
-    monkeypatch.setenv("EXACT_OPENROUTER_RETRY_UNKNOWN", "1")
+    monkeypatch.setenv("TRACE_HOSTED_CACHE_ONLY", "1")
+    monkeypatch.setenv("TRACE_OPENROUTER_RETRY_UNKNOWN", "1")
     client.retry_unknown_requests = True
     prohibit_paid_boundary(client, monkeypatch)
     with pytest.raises(HostedCacheOnlyError, match="no successful response"):
@@ -168,7 +168,7 @@ def test_non_successful_history_never_retries_and_keeps_original_charges(
 
 @pytest.mark.parametrize("value", ["", "true", "yes", "2", " 1", "False"])
 def test_malformed_cache_only_setting_fails_closed(monkeypatch, client, profile, value):
-    monkeypatch.setenv("EXACT_HOSTED_CACHE_ONLY", value)
+    monkeypatch.setenv("TRACE_HOSTED_CACHE_ONLY", value)
     prohibit_paid_boundary(client, monkeypatch)
     with pytest.raises(HostedCacheOnlyError, match="must be unset"):
         invoke(client, profile, "completions")
@@ -177,7 +177,7 @@ def test_malformed_cache_only_setting_fails_closed(monkeypatch, client, profile,
 @pytest.mark.parametrize("value", [None, "0"])
 def test_disabled_cache_only_preserves_ordinary_generation(monkeypatch, client, profile, value):
     if value is not None:
-        monkeypatch.setenv("EXACT_HOSTED_CACHE_ONLY", value)
+        monkeypatch.setenv("TRACE_HOSTED_CACHE_ONLY", value)
     calls = []
     monkeypatch.setattr(client, "resolve_api_key", lambda _: "fixture-only")
     monkeypatch.setattr(
@@ -203,7 +203,7 @@ def test_corrupted_completed_response_fails_without_generation(
     with sqlite3.connect(ledger.path) as db:
         db.execute("UPDATE attempts SET raw=?", (b"corrupted",))
     before = snapshot(ledger)
-    monkeypatch.setenv("EXACT_HOSTED_CACHE_ONLY", "1")
+    monkeypatch.setenv("TRACE_HOSTED_CACHE_ONLY", "1")
     prohibit_paid_boundary(client, monkeypatch)
     with pytest.raises(ValueError, match="Corrupted completed"):
         invoke(client, profile, "completions")

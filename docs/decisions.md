@@ -1,30 +1,30 @@
 # Elephant-1 decisions
 
-EXACT-OM consults Elephant-1 when a source has several plausible matches. The model estimates the probability that two classes are equivalent from their labels and the evidence recorded for that pair. The gate and the model questions can be prepared on CPU. Only inference on new questions requires the GPU runtime.
+TRACE-OM consults Elephant-1 when a source has several plausible matches. The model estimates the probability that two classes are equivalent from their labels and the evidence recorded for that pair. The gate and the model questions can be prepared on CPU. Only inference on new questions requires the GPU runtime.
 
 ## Install the GPU runtime
 
-Use a separate Linux CUDA environment for inference. The model authors’ setup targets the `pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel` image with one NVIDIA GPU. The weights occupy about 18.8 GB before inference buffers. The paper used 32 GB GPUs. In that environment, make the EXACT-OM checkout, runs and cache available at known paths. With the Hugging Face `hf` command installed, run:
+Use a separate Linux CUDA environment for inference. The model authors’ setup targets the `pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel` image with one NVIDIA GPU. The weights occupy about 18.8 GB before inference buffers. The paper used 32 GB GPUs. In that environment, make the TRACE-OM checkout, runs and cache available at known paths. With the Hugging Face `hf` command installed, run:
 
 ```sh
 hf download baselabs/elephant-1 --revision b3f8a93462fb1051a9de031e94a7ff380e254072 \
   --local-dir /models/elephant-1
 mkdir -p /opt/elephant-runtime
 bash /models/elephant-1/setup.sh /opt/elephant-runtime
-python -m pip install --no-deps /path/to/Exact-OM
+python -m pip install --no-deps /path/to/TRACE-OM
 ```
 
-Use a fresh, dedicated setup directory. The upstream script checks out and cleans its OneJev source tree before applying the snapshot patch. The [pinned snapshot](https://huggingface.co/baselabs/elephant-1/tree/b3f8a93462fb1051a9de031e94a7ff380e254072) includes the tokenizer, readout head, constraints and setup script. The adapter checks model and runtime files against the [runtime manifest](https://github.com/liseda-lab/Exact-OM/blob/656b683a0b04bce3ab770b1ca280076eb90139f2/exact/decisions/runtime.json). This pins the patched OneJev commit, PyTorch 2.8.0+cu128, Transformers 5.19.0 and the decision readout. `--no-deps` preserves that environment’s serving stack.
+Use a fresh, dedicated setup directory. The upstream script checks out and cleans its OneJev source tree before applying the snapshot patch. The [pinned snapshot](https://huggingface.co/baselabs/elephant-1/tree/b3f8a93462fb1051a9de031e94a7ff380e254072) includes the tokenizer, readout head, constraints and setup script. The adapter checks model and runtime files against the [runtime manifest](https://github.com/liseda-lab/TRACE-OM/blob/main/trace_om/decisions/runtime.json). This pins the patched OneJev commit, PyTorch 2.8.0+cu128, Transformers 5.19.0 and the decision readout. `--no-deps` preserves that environment’s serving stack.
 
 ## Prepare, run and apply
 
 In the matcher environment, prepare a plan from the native score table and its source list. Use the Elephant environment for the second command. Return to the matcher environment for the third.
 
 ```sh
-exact decisions prepare --candidates native/pairs.jsonl --sources native/sources.txt \
+trace decisions prepare --candidates native/pairs.jsonl --sources native/sources.txt \
   --output decisions --policy global
-exact decisions run --plan decisions/plan.json --cache elephant.sqlite --model-dir /models/elephant-1
-exact decisions apply --candidates native/pairs.jsonl --plan decisions/plan.json \
+trace decisions run --plan decisions/plan.json --cache elephant.sqlite --model-dir /models/elephant-1
+trace decisions apply --candidates native/pairs.jsonl --plan decisions/plan.json \
   --cache elephant.sqlite --output scored.jsonl --beta 0.8
 ```
 
@@ -35,7 +35,7 @@ w = clip(0.8 × U, 0, 1)
 S_pair_final = (1 − w) × S_base + w × P(equivalent)
 ```
 
-`status.json` records new model calls. The applied rows distinguish cache reuse, attempted calls and effective score contributions. Generated descriptions in [Exact Explain](local-tool.md#optional-generated-descriptions) are a separate feature.
+`status.json` records new model calls. The applied rows distinguish cache reuse, attempted calls and effective score contributions. Generated descriptions in the [explanation interface](local-tool.md#optional-generated-descriptions) are a separate feature.
 
 ## Routing and exact matches
 

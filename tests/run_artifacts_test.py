@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 
-from exact.runs import (
+from trace_om.runs import (
     ExplanationStore,
     RunLayout,
     RunManifest,

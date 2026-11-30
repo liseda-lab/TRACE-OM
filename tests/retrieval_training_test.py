@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 import torch
 
-from exact.impl.retrieval.training import fit_retrieval_artifact, mine_training_examples
+from trace_om.impl.retrieval.training import fit_retrieval_artifact, mine_training_examples
 
 
 def pool():
@@ -167,8 +167,8 @@ def test_fixed_pool_cross_encoder_preserves_candidates(tmp_path, monkeypatch, to
 
 
 def test_supplied_cross_encoder_keeps_large_overlapping_query_membership(tmp_path, monkeypatch):
-    from exact.core.entities.kinds import EntityKind
-    from exact.utils.mappings import candidate_table_views
+    from trace_om.core.entities.kinds import EntityKind
+    from trace_om.utils.mappings import candidate_table_views
     from tests.retrieval_experiments_test import SRC, _artifact, _dataset
 
     dataset = _dataset(tmp_path, monkeypatch, name="large-fixed-cross")

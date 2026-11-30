@@ -101,9 +101,9 @@ export interface ExtraTab {
 
 /** Why the graph is empty, by the evidence status; an unexported selection is not "no features" (22 B05). */
 export function emptyGraphText(status: string | null | undefined): string {
-  if (status === "not_exported" || status === "not_requested") return "Exact's selected evidence for this pair was not exported, so there is nothing to draw. Whether features were selected is not recorded here.";
+  if (status === "not_exported" || status === "not_requested") return "TRACE-OM's selected evidence for this pair was not exported, so there is nothing to draw. Whether features were selected is not recorded here.";
   if (status === "filtered") return "This view's information policy withholds the selected evidence, so there is nothing to draw.";
-  return "Exact selected no features for this pair, so there is nothing to draw.";
+  return "TRACE-OM selected no features for this pair, so there is nothing to draw.";
 }
 
 /** Map every fact visible in the two contexts to a short citation label. */

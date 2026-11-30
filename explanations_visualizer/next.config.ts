@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-// The production build is a static export served by exact-inspect, which decides per
+// The production build is a static export served by trace-inspect, which decides per
 // deployment profile which pages exist. `next dev` proxies /api to a running backend.
-const backend = process.env.EXACT_DEV_BACKEND ?? "http://127.0.0.1:8000";
+const backend = process.env.TRACE_DEV_BACKEND ?? "http://127.0.0.1:8000";
 const isDev = process.env.NODE_ENV !== "production";
 
 const nextConfig: NextConfig = {

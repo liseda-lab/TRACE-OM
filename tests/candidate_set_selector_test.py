@@ -10,7 +10,7 @@ import torch
 def _load_selector_module():
     module_path = (
         Path(__file__).resolve().parents[1]
-        / "exact"
+        / "trace_om"
         / "impl"
         / "models"
         / "candidate_set_selector.py"
@@ -23,7 +23,7 @@ def _load_selector_module():
 
 def _load_runner_module():
     module_path = (
-        Path(__file__).resolve().parents[1] / "exact" / "impl" / "trainer" / "semantic_runner.py"
+        Path(__file__).resolve().parents[1] / "trace_om" / "impl" / "trainer" / "semantic_runner.py"
     )
     spec = importlib.util.spec_from_file_location("semantic_runner_module", module_path)
     module = importlib.util.module_from_spec(spec)
@@ -33,7 +33,7 @@ def _load_runner_module():
 
 def _load_dataset_module_or_skip():
     module_path = (
-        Path(__file__).resolve().parents[1] / "exact" / "core" / "contracts" / "dataset.py"
+        Path(__file__).resolve().parents[1] / "trace_om" / "core" / "contracts" / "dataset.py"
     )
     spec = importlib.util.spec_from_file_location("dataset_contract_module", module_path)
     module = importlib.util.module_from_spec(spec)
@@ -1001,7 +1001,7 @@ def test_runner_uses_selector_accept_threshold_for_raw_p_match_scores():
 
 
 def test_target_conflict_resolver_preserves_exact_mapping():
-    from exact.core.entities.mappings import EntityMapping
+    from trace_om.core.entities.mappings import EntityMapping
 
     exact = EntityMapping("s_exact", "t_shared", score=1.0)
     learned = EntityMapping("s_learned", "t_shared", score=0.99)

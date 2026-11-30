@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from exact.utils.logs import summarize_progress_estimates
-from exact.utils.timing import (
+from trace_om.utils.logs import summarize_progress_estimates
+from trace_om.utils.timing import (
     CacheStatus,
     TimingLedger,
     config_fingerprint,

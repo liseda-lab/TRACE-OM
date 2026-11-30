@@ -93,7 +93,7 @@ def _cli(root, module, *args):
 
 
 def _exact(root, *args):
-    return _cli(root, "exact.delivery.cli.main", *args)
+    return _cli(root, "trace_om.delivery.cli.main", *args)
 
 
 def _ontology(path, side, entities):
@@ -179,7 +179,7 @@ class _DeterministicCacheEngine:
 
 
 def _decisions(root, native, policy):
-    from exact.decisions.pipeline import run
+    from trace_om.decisions.pipeline import run
 
     directory = root / (native.name + "-decisions")
     args = ["decisions", "prepare", "--candidates", native / "pairs.jsonl",
@@ -512,7 +512,7 @@ def _assert_local(snapshot, rows, queries, rankings, anchors):
 
 def test_real_offline_staged_pipeline_and_portable_import(offline_native):
     from fastapi.testclient import TestClient
-    from exact_inspect.service import create_prepared_app
+    from trace_om_inspect.service import create_prepared_app
 
     f = offline_native
     root = f["root"]
@@ -594,10 +594,10 @@ def test_real_offline_staged_pipeline_and_portable_import(offline_native):
                 "--decision-plan", stage["plan"], "--model-manifest", model, "--output", prepared]
         args += (["--rankings", final, "--queries", inputs["queries"]] if name == "local_ranking"
                  else ["--acceptance-dir", final])
-        stdout = _cli(root, "exact_inspect.cli", *args)
+        stdout = _cli(root, "trace_om_inspect.cli", *args)
         package = Path(json.loads(stdout)["package"])
         archive = root / (name + ".zip")
-        _cli(root, "exact_inspect.cli", "export", "--package", package, "--output", archive)
+        _cli(root, "trace_om_inspect.cli", "export", "--package", package, "--output", archive)
         library = root / ("library-" + name)
         paths["packages"][name], paths["archives"][name] = str(package), str(archive)
         paths["libraries"][name] = str(library)

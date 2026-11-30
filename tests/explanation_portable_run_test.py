@@ -5,16 +5,16 @@ import pytest
 import sys
 
 pytestmark = pytest.mark.skipif(
-    sys.version_info < (3, 11), reason="Exact Explain requires Python 3.11+ SQLite limits"
+    sys.version_info < (3, 11), reason="TRACE-OM explanation interface requires Python 3.11+ SQLite limits"
 )
 import json
 
-from exact.runs import ExplanationStore
-from exact_inspect.context import prepare_context
-from exact_inspect.context_export import export_policy_context
-from exact_inspect.contracts import VisibilityPolicy
-from exact_inspect.decisions import DecisionStore, import_run
-from exact_inspect.decisions_export import export_policy_run
+from trace_om.runs import ExplanationStore
+from trace_om_inspect.context import prepare_context
+from trace_om_inspect.context_export import export_policy_context
+from trace_om_inspect.contracts import VisibilityPolicy
+from trace_om_inspect.decisions import DecisionStore, import_run
+from trace_om_inspect.decisions_export import export_policy_run
 
 
 def test_portable_run_removes_unverified_display_and_preserves_decisions(tmp_path):

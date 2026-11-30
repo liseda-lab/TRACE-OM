@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from exact import AlignmentRunner
+from trace_om import AlignmentRunner
 
 NCIT_DIR = Path.cwd() / "data" / "ncit-doid"
 TEST_DIR = Path.cwd() / "tests" / "test_data"

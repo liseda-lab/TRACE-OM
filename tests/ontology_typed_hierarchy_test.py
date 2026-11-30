@@ -3,9 +3,9 @@
 import pyowl_core as core
 import pytest
 
-from exact.core.entities.kinds import EntityKind
-from exact.ontology import load_ontology
-from exact.ontology.store import OwlOntologySource
+from trace_om.core.entities.kinds import EntityKind
+from trace_om.ontology import load_ontology
+from trace_om.ontology.store import OwlOntologySource
 
 ROOT = b"""Ontology(<urn:root> Import(<urn:imported>)
 SubClassOf(<urn:A> <urn:B>)

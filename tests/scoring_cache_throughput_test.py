@@ -6,9 +6,9 @@ from pathlib import Path
 from types import SimpleNamespace
 import pytest
 import torch
-from exact.runtime import encoders as runtime
-from exact.runtime.encoder_store import encoder_store, close_encoder_stores
-from exact.runtime.numerical_cache import (
+from trace_om.runtime import encoders as runtime
+from trace_om.runtime.encoder_store import encoder_store, close_encoder_stores
+from trace_om.runtime.numerical_cache import (
     NumericalCache, cached_numerical, publish_training_reference,
     training_content_contract, training_score_reference,
 )
@@ -66,7 +66,7 @@ def test_nested_context_and_scorer_error_cleanup(tmp_path, monkeypatch):
 
 
 def test_encoder_deduplicates_orders_and_uses_one_connection(tmp_path, monkeypatch):
-    monkeypatch.setenv("EXACT_EMBEDDING_CACHE_DIR", str(tmp_path))
+    monkeypatch.setenv("TRACE_EMBEDDING_CACHE_DIR", str(tmp_path))
     close_encoder_stores()
     calls = []
     def compute(texts):
@@ -88,7 +88,7 @@ def test_encoder_deduplicates_orders_and_uses_one_connection(tmp_path, monkeypat
 
 @pytest.mark.parametrize("damage", ["checksum", "shape", "dtype", "truncated"])
 def test_encoder_corruption_is_a_miss(tmp_path, monkeypatch, damage):
-    monkeypatch.setenv("EXACT_EMBEDDING_CACHE_DIR", str(tmp_path))
+    monkeypatch.setenv("TRACE_EMBEDDING_CACHE_DIR", str(tmp_path))
     model, tok, current = SimpleNamespace(config=Config(), training=False), Tokenizer(), scorer()
     calls = []
     def compute(texts):
@@ -113,7 +113,7 @@ def test_encoder_corruption_is_a_miss(tmp_path, monkeypatch, damage):
 
 def test_resident_cpu_cache_bounds_physical_storage(tmp_path, monkeypatch):
     from collections import OrderedDict
-    monkeypatch.setenv("EXACT_CPU_EMBEDDING_MAX_BYTES", "16")
+    monkeypatch.setenv("TRACE_CPU_EMBEDDING_MAX_BYTES", "16")
     current, cache = scorer(), OrderedDict()
     large = torch.ones(100, 2)
     for index in range(3):
@@ -176,7 +176,7 @@ def test_optional_numerical_write_failure_never_retries_scoring(tmp_path, monkey
     result = model.forward(torch.tensor([0.4]))
     assert model.forward_calls == model.channel_calls == 1
     assert result["numerical_cache"]["skipped_writes"] == 2
-    monkeypatch.setenv("EXACT_NUMERICAL_CACHE", "0")
+    monkeypatch.setenv("TRACE_NUMERICAL_CACHE", "0")
     with pytest.raises(TypeError):
         model.forward("bad input")
     assert model.forward_calls == model.channel_calls == 2
@@ -211,7 +211,7 @@ def test_numerical_reader_observes_only_committed_batches(tmp_path):
 def test_encoder_cap_accounts_for_many_small_row_keys_and_page_overhead(tmp_path, monkeypatch):
     store = encoder_store(tmp_path / "vectors.sqlite3")
     before = sum(path.stat().st_size for path in store.path.parent.glob(store.path.name + "*"))
-    monkeypatch.setenv("EXACT_EMBEDDING_CACHE_MAX_BYTES", str(before + 65536 + 2 * 1000 * 8))
+    monkeypatch.setenv("TRACE_EMBEDDING_CACHE_MAX_BYTES", str(before + 65536 + 2 * 1000 * 8))
     store.publish({str(index).zfill(64): torch.ones(2) for index in range(1000)})
     assert store.db.execute("SELECT count(*) FROM vectors").fetchone()[0] == 0
     assert store.counts["skipped_writes"] == 1000 and not store.db.in_transaction
@@ -219,7 +219,7 @@ def test_encoder_cap_accounts_for_many_small_row_keys_and_page_overhead(tmp_path
 
 def test_encoder_bulk_2048_byte_vectors_respect_db_and_wal_cap(tmp_path, monkeypatch):
     limit = 6 * 1024**2
-    monkeypatch.setenv("EXACT_EMBEDDING_CACHE_MAX_BYTES", str(limit))
+    monkeypatch.setenv("TRACE_EMBEDDING_CACHE_MAX_BYTES", str(limit))
     store = encoder_store(tmp_path / "vectors.sqlite3")
     # Exercise a commit that checkpoints, retaining both DB and WAL allocation.
     store.db.execute("PRAGMA wal_autocheckpoint=1")
@@ -244,8 +244,8 @@ def test_encoder_returns_complete_vectors_when_bulk_publication_exceeds_cap(tmp_
         def to_dict(self):
             return {"hidden_size": 1024, "_commit_hash": self._commit_hash}
 
-    monkeypatch.setenv("EXACT_EMBEDDING_CACHE_DIR", str(tmp_path))
-    monkeypatch.setenv("EXACT_EMBEDDING_CACHE_MAX_BYTES", str(6 * 1024**2))
+    monkeypatch.setenv("TRACE_EMBEDDING_CACHE_DIR", str(tmp_path))
+    monkeypatch.setenv("TRACE_EMBEDDING_CACHE_MAX_BYTES", str(6 * 1024**2))
     current = scorer()
     current._cache_tensor_dtype = torch.float16
     model = SimpleNamespace(config=WideConfig(), training=False)
@@ -344,7 +344,7 @@ def test_resident_encoder_cache_cannot_survive_loss_of_weight_identity(monkeypat
 
 
 def native_training_model(tmp_path, *, seed=17, local=False):
-    from exact.impl.datasets.pair_adaptive_context import PairAdaptiveContextDataset
+    from trace_om.impl.datasets.pair_adaptive_context import PairAdaptiveContextDataset
     from tests.pair_adaptive_experiments_test import _scorer
     source, target = tmp_path / "source.ofn", tmp_path / "target.ofn"
     for path, entity in ((source, "s"), (target, "t")):

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from exact.decisions.pipeline import (
+from trace_om.decisions.pipeline import (
     INSTRUCTIONS,
     REVISION,
     apply,
@@ -185,9 +185,9 @@ def test_embedded_request_identity_and_nan_are_rejected(tmp_path):
 
 
 def test_pinned_runtime_is_lazy_and_has_no_server_paths():
-    import exact.decisions
+    import trace_om.decisions
 
-    manifest_path = Path(exact.decisions.__file__).with_name("runtime.json")
+    manifest_path = Path(trace_om.decisions.__file__).with_name("runtime.json")
     manifest = read(manifest_path)
     assert manifest["revision"] == REVISION
     assert manifest["settings"]["readout"] == "slot_lm"

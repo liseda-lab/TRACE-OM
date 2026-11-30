@@ -6,8 +6,8 @@ import pandas as pd
 import pytest
 import torch
 
-from exact.core.entities.kinds import EntityKind
-from exact.impl.datasets.pair_adaptive_context import PairAdaptiveContextDataset
+from trace_om.core.entities.kinds import EntityKind
+from trace_om.impl.datasets.pair_adaptive_context import PairAdaptiveContextDataset
 from tests import kind_evidence_controls_test
 from tests.pair_adaptive_experiments_test import _scorer, _TinyDataset
 

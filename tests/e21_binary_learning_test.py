@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 import torch
 
-from exact.impl.models.selector.llm_learning import (
+from trace_om.impl.models.selector.llm_learning import (
     fit_llm_artifacts,
     validate_learning_binding,
 )
@@ -107,7 +107,7 @@ def fit(model, path, *, frame=None, application=None):
 def test_compact_exemplar_rendering_identity_changes_the_frozen_training_artifact(
     tmp_path, monkeypatch
 ):
-    from exact.impl.models.selector.llm_learning import EXEMPLAR_RENDERING
+    from trace_om.impl.models.selector.llm_learning import EXEMPLAR_RENDERING
 
     model = BinaryTeacher(gate="source_top_fraction")
     model.llm_experiment_config["exemplars"] = "knn"

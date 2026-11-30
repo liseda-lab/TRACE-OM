@@ -10,11 +10,11 @@ from pathlib import Path
 import httpx
 import pytest
 
-from exact.llm import spending_admission as admission
-from exact.llm.ledger import RequestLedger
-from exact.llm.prompt_budget import PromptBudgetError
-from exact.llm.routing import LLMProfile, OpenRouterClient
-from exact.utils.hosted_spending import (
+from trace_om.llm import spending_admission as admission
+from trace_om.llm.ledger import RequestLedger
+from trace_om.llm.prompt_budget import PromptBudgetError
+from trace_om.llm.routing import LLMProfile, OpenRouterClient
+from trace_om.utils.hosted_spending import (
     POLICY_PATH_ENV,
     POLICY_SHA256_ENV,
     load_spending_policy,
@@ -34,12 +34,12 @@ def clean(monkeypatch):
         POLICY_SHA256_ENV,
         admission.CAMPAIGN_ENV,
         admission.EXPERIMENT_ENV,
-        "EXACT_EXPERIMENT_MODE",
-        "EXACT_OPENROUTER_LEDGER_DIR",
-        "EXACT_OPENROUTER_REQUEST_CAP",
-        "EXACT_OPENROUTER_TOKEN_CAP",
-        "EXACT_LLM_PROMPT_POLICY_PATH",
-        "EXACT_LLM_PROMPT_POLICY_SHA256",
+        "TRACE_EXPERIMENT_MODE",
+        "TRACE_OPENROUTER_LEDGER_DIR",
+        "TRACE_OPENROUTER_REQUEST_CAP",
+        "TRACE_OPENROUTER_TOKEN_CAP",
+        "TRACE_LLM_PROMPT_POLICY_PATH",
+        "TRACE_LLM_PROMPT_POLICY_SHA256",
     ):
         monkeypatch.delenv(name, raising=False)
 
@@ -69,7 +69,7 @@ def install(
     )
     policy = {
         "schema_version": 2,
-        "kind": "exact_om_hosted_spending_policy",
+        "kind": "trace_om_hosted_spending_policy",
         "mode": "hard_pause",
         "authorization": "User approved fixture limits",
         "notification_tokens": 100,

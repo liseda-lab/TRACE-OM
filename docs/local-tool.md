@@ -1,22 +1,22 @@
-# Exact Explain
+# TRACE-OM explanation interface
 
-Exact Explain opens a saved alignment or ranking in a local browser. **Compare** shows a source, its candidate targets and the evidence behind their scores. **Browse** follows classes through the ontology hierarchy. **Library** imports and manages portable inspection bundles. The [hosted demo](https://exact-explain.lasige.di.fc.ul.pt/) offers prepared examples. Use the local app to open your own data.
+The TRACE-OM explanation interface opens a saved alignment or ranking in a local browser. **Compare** shows a source, its candidate targets and the evidence behind their scores. **Browse** follows classes through the ontology hierarchy. **Library** imports and manages portable inspection bundles. The [hosted demo](https://exact-explain.lasige.di.fc.ul.pt/) offers prepared examples. Use the local app to open your own data.
 
-## Install Exact Explain
+## Install the explanation interface
 
 Use Python 3.11 or 3.12 on Linux or macOS, or in WSL2 on Windows. From the [source checkout](installation.md), activate the Python environment, install Node.js 24 with npm, then run:
 
 ```sh
 python -m pip install -e '.[viz]'
 python scripts/build_frontend.py
-exact-inspect serve
+trace-inspect serve
 ```
 
 From a wheel containing the built interface, install the `viz` extra and start the same server. Node.js is only required to build the frontend from source:
 
 ```sh
-python -m pip install './exact_om-2.0.0-py3-none-any.whl[viz]'
-exact-inspect serve
+python -m pip install './trace_om-2.0.0-py3-none-any.whl[viz]'
+trace-inspect serve
 ```
 
 Open **http://127.0.0.1:8000/**. If you already have an inspection ZIP, open **Library**, select the archive, inspect its details and import it. Open the imported bundle to start comparing classes. The server listens on loopback by default. Use **Ctrl+C** to stop it, or `--port 8001` to choose a different port. Viewing a prepared bundle uses local files and needs no API key or GPU.
@@ -26,14 +26,14 @@ Open **http://127.0.0.1:8000/**. If you already have an inspection ZIP, open **L
 Run the [small alignment example](installation.md#try-a-small-alignment) first. Stop the empty viewer if it is running, then execute the following commands from the same directory. The first indexes the two ontologies and their saved alignment. It prints the package path as JSON. The next commands read that path and open the prepared bundle.
 
 ```sh
-exact-inspect prepare --source-ontology demo/mini_src.owl \
+trace-inspect prepare --source-ontology demo/mini_src.owl \
   --target-ontology demo/mini_tgt.owl --run-dir runs/demo \
   --output prepared/demo > demo-package.json
 PACKAGE=$(python -c 'import json; print(json.load(open("demo-package.json"))["package"])')
-exact-inspect serve --package "$PACKAGE"
+trace-inspect serve --package "$PACKAGE"
 ```
 
-For your own `exact align` run, substitute its two original ontology files, the run directory containing `run_manifest.json` and a fresh output path. Omit `--run-dir` to browse the two ontologies by themselves. Preparation builds searchable indexes once and reuses completed stages when the inputs match.
+For your own `trace align` run, substitute its two original ontology files, the run directory containing `run_manifest.json` and a fresh output path. Omit `--run-dir` to browse the two ontologies by themselves. Preparation builds searchable indexes once and reuses completed stages when the inputs match.
 
 ## Inspect a mapping
 
@@ -47,22 +47,22 @@ For your own `exact align` run, substitute its two original ontology files, the 
 For the output of the [full-alignment workflow](pipeline.md#full-alignment), prepare the final decisions and native evidence together:
 
 ```sh
-exact-inspect prepare --source-ontology source.owl --target-ontology target.owl \
+trace-inspect prepare --source-ontology source.owl --target-ontology target.owl \
   --native-dir native --scored-pairs scored.jsonl --decision-plan decisions/plan.json \
   --acceptance-dir alignment --model-manifest acceptance/model.json --output prepared/global
 ```
 
 For a native-evidence-only run, omit both `--scored-pairs` and `--decision-plan`. To inspect candidates before acceptance, also omit `--acceptance-dir` and `--model-manifest`. If using a retained selector, pass its `retained.json` manifest.
 
-For the native-evidence [ranking workflow](pipeline.md#ranking), use the application queries and the same model manifest passed to `exact rank apply`:
+For the native-evidence [ranking workflow](pipeline.md#ranking), use the application queries and the same model manifest passed to `trace rank apply`:
 
 ```sh
-exact-inspect prepare --source-ontology source.owl --target-ontology target.owl \
+trace-inspect prepare --source-ontology source.owl --target-ontology target.owl \
   --native-dir test-native --rankings rankings.tsv --queries test.cands.tsv \
   --model-manifest rank-model.json --output prepared/ranking
 ```
 
-If the ranking used Elephant, add `--scored-pairs test-scored.jsonl --decision-plan test-decisions/plan.json`. Open the package path printed by either preparation command with `exact-inspect serve --package PATH`.
+If the ranking used Elephant, add `--scored-pairs test-scored.jsonl --decision-plan test-decisions/plan.json`. Open the package path printed by either preparation command with `trace-inspect serve --package PATH`.
 
 Keep the following inputs together until preparation finishes:
 
@@ -80,10 +80,10 @@ Preparation checks the source and target identities and links the final selectio
 With the package path from preparation, export a ZIP:
 
 ```sh
-exact-inspect export --package "$PACKAGE" --output alignment-inspection.zip
+trace-inspect export --package "$PACKAGE" --output alignment-inspection.zip
 ```
 
-Another installation can import `alignment-inspection.zip` in **Library**. A bundle includes ontology content, so redistribution is subject to the ontology licenses. Library imports are stored under `~/.exact-explain/library` by default. Select a different directory with `exact-inspect serve --library-dir PATH`. Review decisions and display preferences are stored in the current browser.
+Another installation can import `alignment-inspection.zip` in **Library**. A bundle includes ontology content, so redistribution is subject to the ontology licenses. Library imports are stored under `~/.trace-om/library` by default. Select a different directory with `trace-inspect serve --library-dir PATH`. Review decisions and display preferences are stored in the current browser.
 
 ## Ontology imports
 
@@ -109,7 +109,7 @@ To include imported ontologies, map the import IRIs to local files in a JSON tem
 }
 ```
 
-Run `exact-inspect prepare --template inputs.json --output prepared/example`. This uses the specified files for imports.
+Run `trace-inspect prepare --template inputs.json --output prepared/example`. This uses the specified files for imports.
 
 ## Optional generated descriptions
 

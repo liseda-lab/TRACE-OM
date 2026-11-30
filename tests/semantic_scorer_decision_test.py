@@ -8,7 +8,7 @@ import pytest
 import torch
 
 _MODULE_PATH = (
-    Path(__file__).resolve().parents[1] / "exact" / "impl" / "models" / "semantic_scorer.py"
+    Path(__file__).resolve().parents[1] / "trace_om" / "impl" / "models" / "semantic_scorer.py"
 )
 _SPEC = importlib.util.spec_from_file_location("semantic_scorer_module", _MODULE_PATH)
 _MODULE = importlib.util.module_from_spec(_SPEC)
@@ -107,7 +107,7 @@ def _hosted_scorer():
 
 
 def test_hosted_chat_binary_head_returns_binary_probability(monkeypatch):
-    monkeypatch.setenv("EXACT_EXPERIMENT_MODE", "1")
+    monkeypatch.setenv("TRACE_EXPERIMENT_MODE", "1")
     scorer = _hosted_scorer()
     scorer.llm_experiment_enabled = False
     probs = scorer.llm_yesno_probs_batched(
@@ -131,7 +131,7 @@ def test_hosted_chat_binary_head_returns_binary_probability(monkeypatch):
 
 
 def test_binary_teacher_retains_ordered_costs_without_changing_prompts(monkeypatch):
-    monkeypatch.setenv("EXACT_EXPERIMENT_MODE", "1")
+    monkeypatch.setenv("TRACE_EXPERIMENT_MODE", "1")
     scorer = _hosted_scorer()
     scorer.llm_experiment_config = {"exemplars": "off"}
     seen = []
@@ -155,12 +155,12 @@ def test_binary_teacher_retains_ordered_costs_without_changing_prompts(monkeypat
 
 
 def test_binary_exemplars_reach_hosted_prompt_and_reject_training_query(monkeypatch):
-    from exact.impl.models.selector.llm_learning import (
+    from trace_om.impl.models.selector.llm_learning import (
         EXEMPLAR_RENDERING,
         teacher_identity,
     )
 
-    monkeypatch.setenv("EXACT_EXPERIMENT_MODE", "1")
+    monkeypatch.setenv("TRACE_EXPERIMENT_MODE", "1")
     scorer = _hosted_scorer()
     scorer.llm_experiment_config = {
         "decision": {"mode": "binary"},
@@ -235,9 +235,9 @@ def test_binary_exemplars_reach_hosted_prompt_and_reject_training_query(monkeypa
 def test_prompt_budget_errors_propagate_without_fallback_or_error_wrapping(
     monkeypatch, experiment_mode, stage
 ):
-    from exact.llm.prompt_budget import PromptBudgetError
+    from trace_om.llm.prompt_budget import PromptBudgetError
 
-    monkeypatch.setenv("EXACT_EXPERIMENT_MODE", experiment_mode)
+    monkeypatch.setenv("TRACE_EXPERIMENT_MODE", experiment_mode)
     scorer = _hosted_scorer()
     scorer.llm_experiment_enabled = False
     error = PromptBudgetError("fixture oversized input")
@@ -288,7 +288,7 @@ def _inject_hosted_failure(scorer, failure):
 def test_experiment_failure_preserves_hosted_backend_without_local_fallback(
     monkeypatch, failure, global_mode, selector_enabled
 ):
-    monkeypatch.setenv("EXACT_EXPERIMENT_MODE", "1" if global_mode else "0")
+    monkeypatch.setenv("TRACE_EXPERIMENT_MODE", "1" if global_mode else "0")
     scorer = _hosted_scorer()
     scorer.llm_experiment_enabled = selector_enabled
     _inject_hosted_failure(scorer, failure)
@@ -307,7 +307,7 @@ def test_experiment_failure_preserves_hosted_backend_without_local_fallback(
 
 @pytest.mark.parametrize("failure", ["probe", "request"])
 def test_production_hosted_failure_still_reaches_local_fallback(monkeypatch, failure):
-    monkeypatch.delenv("EXACT_EXPERIMENT_MODE", raising=False)
+    monkeypatch.delenv("TRACE_EXPERIMENT_MODE", raising=False)
     scorer = _hosted_scorer()
     scorer.llm_experiment_enabled = False
     _inject_hosted_failure(scorer, failure)

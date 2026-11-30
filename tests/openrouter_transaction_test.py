@@ -7,7 +7,7 @@ from threading import Event
 
 import pytest
 
-from exact.llm.ledger import RequestLedger
+from trace_om.llm.ledger import RequestLedger
 
 
 def test_short_sqlite_timeout_does_not_drop_queued_transaction(tmp_path, monkeypatch):
@@ -18,7 +18,7 @@ def test_short_sqlite_timeout_does_not_drop_queued_transaction(tmp_path, monkeyp
         kwargs["timeout"] = 0.02
         return connect(*args, **kwargs)
 
-    monkeypatch.setattr("exact.llm.ledger.sqlite3.connect", impatient)
+    monkeypatch.setattr("trace_om.llm.ledger.sqlite3.connect", impatient)
     started = Event()
 
     def contender():

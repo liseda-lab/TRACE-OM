@@ -3,8 +3,8 @@
 import pyowl_core as core
 import pytest
 
-from exact.core.entities.kinds import EntityKind
-from exact.ontology import load_ontology
+from trace_om.core.entities.kinds import EntityKind
+from trace_om.ontology import load_ontology
 
 ROOT = b"""Ontology(<urn:root> Import(<urn:imported>)
 Annotation(<urn:ontologyOnly> "root")

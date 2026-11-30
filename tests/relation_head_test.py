@@ -5,14 +5,14 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from exact.core.entities.kinds import EntityKind
-from exact.impl.trainer.fitting import TrainingPoolMixin
-from exact.io.relation_head import (
+from trace_om.core.entities.kinds import EntityKind
+from trace_om.impl.trainer.fitting import TrainingPoolMixin
+from trace_om.io.relation_head import (
     fit_relation_artifact,
     predict_relation_head,
     typed_reference_frame,
 )
-from exact.io.relations import predict_relations
+from trace_om.io.relations import predict_relations
 
 
 class Source:
@@ -56,7 +56,7 @@ def test_grouped_three_way_head_checkpoint_repair_and_contributions(tmp_path, mo
     probs, contributions, logits, _ = predict_relation_head(rows, source, target, state)
     assert np.allclose(probs.sum(axis=1), 1.0)
     assert np.allclose(contributions.sum(axis=1) + state["bias"], logits)
-    module = __import__("exact.io.relation_head", fromlist=["minimize"])
+    module = __import__("trace_om.io.relation_head", fromlist=["minimize"])
     original, calls = module.minimize, []
 
     def fit(*args, **kwargs):

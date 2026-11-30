@@ -103,7 +103,7 @@ test('repeated and empty ranking queries survive selection, links and reload', a
 
 test('real production export can be imported through the local library', async ({ page }) => {
   await page.goto('/library/');
-  await page.getByLabel('Choose file').setInputFiles(process.env.EXACT_UI_BUNDLE!);
+  await page.getByLabel('Choose file').setInputFiles(process.env.TRACE_UI_BUNDLE!);
   await page.getByRole('button', { name: 'Import this bundle', exact: true }).click();
   await page.getByRole('button', { name: 'Open this bundle', exact: true }).first().click();
   await expect(page.locator('button.source-item').first()).toBeVisible();

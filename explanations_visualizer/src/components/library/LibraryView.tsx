@@ -19,7 +19,7 @@ import { formatBytes, readBundlePreview, type BundlePreview } from "@/lib/zipMan
 type Phase = "idle" | "uploading" | "validating" | "done" | "failed" | "cancelled";
 
 const IMPORT_ERRORS: Record<string, string> = {
-  invalid_archive: "The file is not a ZIP archive. Export a bundle with `exact-inspect export`.",
+  invalid_archive: "The file is not a ZIP archive. Export a bundle with `trace-inspect export`.",
   unsafe_archive: "The archive contains duplicate, linked, encrypted or special entries, so it was refused.",
   corrupt_archive: "The archive is corrupt or incomplete. Try exporting or copying it again.",
   payload_too_large: "The bundle is larger than this service's import limit.",
@@ -217,7 +217,7 @@ export function LibraryView() {
       <div className="library-import">
         <div className="page-intro">
           <h1 className="page-title">Import an inspection bundle</h1>
-          <p className="muted">The file goes to the Exact service running on this computer. Nothing is uploaded to the internet, and importing never runs matching or text generation.</p>
+          <p className="muted">The file goes to the TRACE-OM service running on this computer. Nothing is uploaded to the internet, and importing never runs matching or text generation.</p>
         </div>
         <div
           className={dragging ? "dropzone dragging" : "dropzone"}
@@ -236,7 +236,7 @@ export function LibraryView() {
           <IconUpload className="dropzone-icon" />
           <span className="dropzone-title">Drop a bundle .zip here</span>
           <span className="meta">
-            Created by <code>exact-inspect export</code>
+            Created by <code>trace-inspect export</code>
           </span>
           <label className="btn btn-primary file-label">
             Choose file
@@ -339,7 +339,7 @@ export function LibraryView() {
               <IconWarning /> {error.file} was not imported
             </h2>
             <p>{error.message}</p>
-            <p className="meta">Your current bundle is unchanged. An older run directory can still be opened with exact-inspect serve --run-dir.</p>
+            <p className="meta">Your current bundle is unchanged. An older run directory can still be opened with trace-inspect serve --run-dir.</p>
           </section>
         )}
       </div>

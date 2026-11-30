@@ -4,7 +4,7 @@ import random
 import pandas as pd
 import pytest
 
-from exact.impl.models.selector.features import FeatureEngineeringMixin
+from trace_om.impl.models.selector.features import FeatureEngineeringMixin
 
 
 def legacy(selector, group, indices):

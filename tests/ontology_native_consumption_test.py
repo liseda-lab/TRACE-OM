@@ -5,11 +5,11 @@ from io import BytesIO
 import pyowl_core as core
 import pytest
 
-from exact.core.entities.graph import AnnotationValue
-from exact.core.values import ANNOTATION_IRI
-from exact.ontology import load_ontology
-from exact.ontology.parser import parse
-from exact.ontology.store import OWL_DEPRECATED, RDFS_LABEL
+from trace_om.core.entities.graph import AnnotationValue
+from trace_om.core.values import ANNOTATION_IRI
+from trace_om.ontology import load_ontology
+from trace_om.ontology.parser import parse
+from trace_om.ontology.store import OWL_DEPRECATED, RDFS_LABEL
 
 ROOT = f"""Ontology(<urn:root> Import(<urn:imported>)
 Annotation(<urn:note> "ontology metadata")

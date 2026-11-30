@@ -3,7 +3,7 @@ import json
 import pytest
 import torch
 
-from exact.impl.models.selector.llm_gate import fit_forced_sample_artifact
+from trace_om.impl.models.selector.llm_gate import fit_forced_sample_artifact
 from tests.pair_adaptive_experiments_test import _scorer, _TinyDataset
 
 

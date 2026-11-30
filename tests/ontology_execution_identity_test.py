@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from exact.ontology import projection, reasoning, versions
+from trace_om.ontology import projection, reasoning, versions
 
 
 @pytest.fixture(autouse=True)

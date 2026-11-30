@@ -1,7 +1,7 @@
-site_name: EXACT-OM
+site_name: TRACE-OM
 site_description: Auditable ontology matching
-site_url: https://liseda-lab.github.io/Exact-OM/
-repo_url: https://github.com/liseda-lab/Exact-OM
+repo_url: https://github.com/liseda-lab/TRACE-OM
+edit_uri: edit/main/docs/
 theme:
   name: material
 plugins:
@@ -16,7 +16,7 @@ nav:
   - Ranking: ranking.md
   - Evaluation: evaluation.md
   - Run files and checkpoints: runs.md
-  - Exact Explain: local-tool.md
+  - TRACE-OM explanation interface: local-tool.md
   - Python API: api.md
 markdown_extensions:
   - tables

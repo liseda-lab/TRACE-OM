@@ -70,11 +70,11 @@ function remember(key: string, view: GraphView) {
 export type EdgeKind = "feature" | "asserted" | "structural" | "inferred" | "bridge";
 
 export const EDGE_MEANING: Record<EdgeKind, string> = {
-  feature: "A feature Exact selected for this pair, read from the original record.",
-  asserted: "Added from the ontology on request: an asserted parent. Not one of Exact's selected features.",
+  feature: "A feature TRACE-OM selected for this pair, read from the original record.",
+  asserted: "Added from the ontology on request: an asserted parent. Not one of TRACE-OM's selected features.",
   structural: "Added from the ontology on request: a parent reached by a documented structural rule.",
   inferred: "Added from the ontology on request: a relationship computed by the recorded reasoner.",
-  bridge: "A comparison Exact recorded when scoring this pair. It is matcher evidence, not a statement in either ontology, and its score is not a probability of a match.",
+  bridge: "A comparison TRACE-OM recorded when scoring this pair. It is matcher evidence, not a statement in either ontology, and its score is not a probability of a match.",
 };
 
 /** "4 attributes · 2 hierarchy": counts per channel, in first-seen order. */
@@ -100,8 +100,8 @@ function countsByChannel(channels: string[]): string {
 }
 
 const COMPARISON_BASIS: Record<string, string> = {
-  lexical_score: "Compared by Exact's lexical scoring",
-  matrix_support: "Recorded in Exact's feature-comparison matrix",
+  lexical_score: "Compared by TRACE-OM's lexical scoring",
+  matrix_support: "Recorded in TRACE-OM's feature-comparison matrix",
   attribute_anchor: "Recorded as an attribute anchor",
   difference_endpoint: "Recorded as a difference endpoint",
 };
@@ -991,7 +991,7 @@ export function EvidenceGraph({
             {legendKinds.map((kind) => (
               <span key={kind}>
                 <EdgeGlyph kind={kind} />
-                {kind === "feature" ? "Feature Exact used (its relation is on the line)" : kind === "bridge" ? "Comparison Exact recorded" : kind === "asserted" ? "Added: asserted parent" : kind === "structural" ? "Added: structural" : "Added: inferred"}
+                {kind === "feature" ? "Feature TRACE-OM used (its relation is on the line)" : kind === "bridge" ? "Comparison TRACE-OM recorded" : kind === "asserted" ? "Added: asserted parent" : kind === "structural" ? "Added: structural" : "Added: inferred"}
               </span>
             ))}
             <span>Rounded = source · cut corners = target</span>

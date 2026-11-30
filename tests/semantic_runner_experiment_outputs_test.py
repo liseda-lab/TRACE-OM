@@ -9,8 +9,8 @@ from typing import Any
 import pytest
 import torch
 
-from exact.core.contracts.model import IModel
-from exact.impl.trainer import SemanticAlignmentRunner
+from trace_om.core.contracts.model import IModel
+from trace_om.impl.trainer import SemanticAlignmentRunner
 
 
 class _FixtureDataset:
@@ -541,8 +541,8 @@ def test_hosted_decoding_reports_actual_admission_policy(tmp_path, monkeypatch):
         )
     )
     digest = hashlib.sha256(policy.read_bytes()).hexdigest()
-    monkeypatch.setenv("EXACT_LLM_PROMPT_POLICY_PATH", str(policy))
-    monkeypatch.setenv("EXACT_LLM_PROMPT_POLICY_SHA256", digest)
+    monkeypatch.setenv("TRACE_LLM_PROMPT_POLICY_PATH", str(policy))
+    monkeypatch.setenv("TRACE_LLM_PROMPT_POLICY_SHA256", digest)
     runner = SemanticAlignmentRunner(
         dataset=_FixtureDataset(),
         model=_BackendUsageModel,

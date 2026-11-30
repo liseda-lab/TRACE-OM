@@ -66,7 +66,7 @@ export function offeredBases(capabilities: WorkspaceCapabilities, ontology: stri
 }
 
 const FEATURE_NAMES: Record<string, string> = {
-  OBJECT_EXACT_CARDINALITY: "exact cardinality restrictions",
+  OBJECT_TRACE_CARDINALITY: "exact cardinality restrictions",
   OBJECT_MIN_CARDINALITY: "minimum cardinality restrictions",
   OBJECT_MAX_CARDINALITY: "maximum cardinality restrictions",
   OBJECT_UNION_OF_POSITIVE: "unions (OR) in class definitions",

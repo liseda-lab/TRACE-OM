@@ -5,8 +5,8 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from exact.impl.models.selector.acceptance import AcceptanceMixin
-from exact.llm.prompt_budget import PromptBudgetError
+from trace_om.impl.models.selector.acceptance import AcceptanceMixin
+from trace_om.llm.prompt_budget import PromptBudgetError
 
 
 @pytest.mark.parametrize("method", ["_llm_arbitrate_group", "_llm_direct_choice_group"])

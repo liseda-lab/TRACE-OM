@@ -8,10 +8,10 @@ import pandas as pd
 import pytest
 from scipy.special import logit
 
-from exact.acceptance.features import RAW, assignment, group_stats, select
-from exact.acceptance.io import partial_metrics, prepare, references, read_frame
-from exact.acceptance.model import training_population, training_rows
-from exact.delivery.cli.acceptance import main
+from trace_om.acceptance.features import RAW, assignment, group_stats, select
+from trace_om.acceptance.io import partial_metrics, prepare, references, read_frame
+from trace_om.acceptance.model import training_population, training_rows
+from trace_om.delivery.cli.acceptance import main
 
 
 def candidates(n=12):
@@ -108,7 +108,7 @@ def test_jsonl_decision_output_compatibility(tmp_path):
 
 
 def test_retained_head_cli_and_anchor_policy(tmp_path):
-    from exact.acceptance.retained import RANK_FEATURES, ACCEPT_FEATURES
+    from trace_om.acceptance.retained import RANK_FEATURES, ACCEPT_FEATURES
 
     rank = dict(
         mean=[0.0] * 17,
@@ -175,7 +175,7 @@ def test_retained_head_cli_and_anchor_policy(tmp_path):
 
 
 def test_cli_fit_apply_import_and_restart(tmp_path, monkeypatch):
-    from exact.acceptance import model
+    from trace_om.acceptance import model
 
     frame = candidates()
     path, train, output = tmp_path / "pairs.csv", tmp_path / "train.tsv", tmp_path / "model"

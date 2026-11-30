@@ -3,7 +3,7 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "Exact-OM"
+name = "TRACE-OM"
 version = "2.0.0"
 description = "Explainable ontology matching with cached evidence and calibrated selection"
 readme = "README.md"
@@ -40,23 +40,23 @@ dev = ["pytest>=8,<9", "build>=1.2,<2", "twine>=6,<7", "ruff>=0.11,<1"]
 docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.6,<10"]
 
 [project.urls]
-Homepage = "https://github.com/liseda-lab/Exact-OM"
-Documentation = "https://github.com/liseda-lab/Exact-OM/blob/release/exact-2-production/docs/index.md"
-Issues = "https://github.com/liseda-lab/Exact-OM/issues"
+Homepage = "https://github.com/liseda-lab/TRACE-OM"
+Documentation = "https://github.com/liseda-lab/TRACE-OM/blob/main/docs/index.md"
+Issues = "https://github.com/liseda-lab/TRACE-OM/issues"
 
 [project.scripts]
-exact = "exact.delivery.cli.main:main"
-exact-eval = "exact.delivery.cli.eval:main"
-bioml-eval = "exact.delivery.cli.eval:main"
-exact-inspect = "exact_inspect.cli:main"
+trace = "trace_om.delivery.cli.main:main"
+trace-eval = "trace_om.delivery.cli.eval:main"
+bioml-eval = "trace_om.delivery.cli.eval:main"
+trace-inspect = "trace_om_inspect.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["exact", "exact.*", "exact_inspect", "exact_inspect.*"]
+include = ["trace_om", "trace_om.*", "trace_om_inspect", "trace_om_inspect.*"]
 exclude = ["tests", "tests.*"]
 
 [tool.setuptools.package-data]
-exact = ["default_config.yaml", "resources/**/*", "decisions/*.json", "tracks/builtin/*.yaml"]
-exact_inspect = ["static/**/*"]
+trace_om = ["default_config.yaml", "resources/**/*", "decisions/*.json", "tracks/builtin/*.yaml"]
+trace_om_inspect = ["static/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

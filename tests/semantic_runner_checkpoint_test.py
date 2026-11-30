@@ -5,13 +5,13 @@ from pathlib import Path
 import pandas as pd
 import torch
 
-from exact.core.contracts.model import IModel
-from exact.core.entities.mappings import EntityMapping
+from trace_om.core.contracts.model import IModel
+from trace_om.core.entities.mappings import EntityMapping
 
 
 def _load_runner_module():
     module_path = (
-        Path(__file__).resolve().parents[1] / "exact" / "impl" / "trainer" / "semantic_runner.py"
+        Path(__file__).resolve().parents[1] / "trace_om" / "impl" / "trainer" / "semantic_runner.py"
     )
     spec = importlib.util.spec_from_file_location("semantic_runner_module", module_path)
     module = importlib.util.module_from_spec(spec)

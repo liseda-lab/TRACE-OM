@@ -5,18 +5,18 @@ import pandas as pd
 import pytest
 import torch
 
-from exact.core.entities.kinds import EntityKind
-from exact.core.entities.mappings import EntityMapping, ReferenceMapping
-from exact.impl.datasets import base as base_module
-from exact.impl.datasets.base import BaseAlignmentDataset
-from exact.impl.datasets.pair_adaptive_context import PairAdaptiveContextDataset
-from exact.impl.evaluators.builtin import BuiltinEvaluator
-from exact.impl.models.selector.grouping import count_source_groups
-from exact.impl.models.selector.selector import CandidateSetSelector
-from exact.io.sources.csv_kg import CsvKgSource
-from exact.ontology import load_ontology
-from exact.runs.layout import RunLayout
-from exact.utils.candidate_generation import (
+from trace_om.core.entities.kinds import EntityKind
+from trace_om.core.entities.mappings import EntityMapping, ReferenceMapping
+from trace_om.impl.datasets import base as base_module
+from trace_om.impl.datasets.base import BaseAlignmentDataset
+from trace_om.impl.datasets.pair_adaptive_context import PairAdaptiveContextDataset
+from trace_om.impl.evaluators.builtin import BuiltinEvaluator
+from trace_om.impl.models.selector.grouping import count_source_groups
+from trace_om.impl.models.selector.selector import CandidateSetSelector
+from trace_om.io.sources.csv_kg import CsvKgSource
+from trace_om.ontology import load_ontology
+from trace_om.runs.layout import RunLayout
+from trace_om.utils.candidate_generation import (
     lexical_candidate_pair_scores,
     make_candidate_labels,
 )
@@ -238,7 +238,7 @@ def test_projector_config_invalidates_dataset_cache(
     assert automatic.cache_fingerprint == native.cache_fingerprint
     identity = native._cache_fingerprint_payload()["projector"]
     assert identity["backend"] == "native"
-    assert identity["execution_contract"] == "exact/native-pipeline/v2"
+    assert identity["execution_contract"] == "trace_om/native-pipeline/v2"
     with pytest.raises(ValueError, match="native projector"):
         KindDataset(output_path=tmp_path / "rejected", projector={"backend": "python"})
 

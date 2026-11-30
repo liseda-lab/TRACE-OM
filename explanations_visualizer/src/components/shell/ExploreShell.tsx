@@ -32,8 +32,8 @@ function Gate({ active, children, allowWithoutBundle }: { active: NavKey; childr
   if (state.phase === "unreachable") {
     return (
       <div className="page-message" id="main" role="alert">
-        <h1>The Exact service is not responding</h1>
-        <p className="muted">{state.error} Start it with exact-inspect serve, then try again.</p>
+        <h1>The TRACE-OM service is not responding</h1>
+        <p className="muted">{state.error} Start it with trace-inspect serve, then try again.</p>
         <button type="button" className="btn btn-primary" onClick={state.reload}>
           Try again
         </button>

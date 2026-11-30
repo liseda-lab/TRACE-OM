@@ -10,22 +10,22 @@ from typing import Mapping, Sequence
 import pytest
 import yaml
 
-import exact.tracks as tracks_module
-from exact.tracks import TrackRegistry, UserSuppliedFilesError
-from exact.tracks.archive import safe_extract_zip
-from exact.tracks.descriptor import TrackDescriptor
-from exact.tracks.hf import HfProvider
-from exact.tracks.http import DeclarativeHttpProvider
-from exact.tracks.lockfile import LOCKFILE_NAME
-from exact.tracks.provider import (
+import trace_om.tracks as tracks_module
+from trace_om.tracks import TrackRegistry, UserSuppliedFilesError
+from trace_om.tracks.archive import safe_extract_zip
+from trace_om.tracks.descriptor import TrackDescriptor
+from trace_om.tracks.hf import HfProvider
+from trace_om.tracks.http import DeclarativeHttpProvider
+from trace_om.tracks.lockfile import LOCKFILE_NAME
+from trace_om.tracks.provider import (
     IntegrityError,
     TaskLayout,
     TrackProvider,
     TrackStatus,
     VerificationReport,
 )
-from exact.tracks.sampling import create_validation_samples
-from exact.tracks.transforms import (
+from trace_om.tracks.sampling import create_validation_samples
+from trace_om.tracks.transforms import (
     alignment_rdf_to_tsv,
     flatten_refs_equiv,
     pools_jsonl_to_cands_tsv,
@@ -404,8 +404,8 @@ def test_entry_point_provider_discovery(monkeypatch: pytest.MonkeyPatch) -> None
 
     class EntryPoints(list):
         def select(self, *, group: str) -> "EntryPoints":
-            assert group == "exact.tracks"
-            return self
+            assert group in {"trace_om.tracks", "exact.tracks"}
+            return self if group == "trace_om.tracks" else EntryPoints()
 
     monkeypatch.setattr(tracks_module.metadata, "entry_points", lambda: EntryPoints([EntryPoint()]))
     registry = TrackRegistry(load_builtins=False)
@@ -430,7 +430,7 @@ def test_validation_sampling_moved_from_legacy_script(tmp_path: Path) -> None:
 
 
 def test_biokg_provider_explains_available_explicit_bindings(tmp_path):
-    from exact.tracks.provider import TrackUnavailableError
+    from trace_om.tracks.provider import TrackUnavailableError
 
     provider = TrackRegistry(discover_plugins=False).get("biokg")
     with pytest.raises(

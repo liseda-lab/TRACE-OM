@@ -5,14 +5,14 @@ from pathlib import Path
 import pytest
 from pyowl_core import IRI, Class, ObjectSomeValuesFrom, SubClassOf
 
-from exact.core.entities.graph import AnnotationValue, Edge
-from exact.core.entities.kinds import EntityKind
-from exact.core.entities.ontology import OntologyGraph
-from exact.ontology import load_ontology
-from exact.ontology.expressions import existential_targets, named_class_iri
-from exact.ontology.parser import parse
-from exact.ontology.reasoning import AssertedHierarchyReasoner, load_reasoner
-from exact.utils.eval import MetricUtils
+from trace_om.core.entities.graph import AnnotationValue, Edge
+from trace_om.core.entities.kinds import EntityKind
+from trace_om.core.entities.ontology import OntologyGraph
+from trace_om.ontology import load_ontology
+from trace_om.ontology.expressions import existential_targets, named_class_iri
+from trace_om.ontology.parser import parse
+from trace_om.ontology.reasoning import AssertedHierarchyReasoner, load_reasoner
+from trace_om.utils.eval import MetricUtils
 from tests.knowledge_source_conformance import assert_knowledge_source_conformance
 
 FIXTURES = Path(__file__).parent / "fixtures" / "ontologies"
@@ -307,13 +307,13 @@ def test_edge_contract_is_hashable_and_tuple_compatible():
 def test_top_level_ontology_import_is_java_free_and_delivery_lazy():
     code = """
 import sys
-import exact.ontology
+import trace_om.ontology
 legacy_backend = ''.join(('mo', 'wl'))
 assert not any(name == legacy_backend or name.startswith(legacy_backend + '.') for name in sys.modules)
-assert not any(name.startswith('exact.delivery') for name in sys.modules)
-import exact
-assert 'init_' + 'jvm' not in exact.__all__
-compat_init = getattr(exact, 'init_' + 'jvm')
+assert not any(name.startswith('trace_om.delivery') for name in sys.modules)
+import trace_om
+assert 'init_' + 'jvm' not in trace_om.__all__
+compat_init = getattr(trace_om, 'init_' + 'jvm')
 try:
     compat_init('4g')
 except RuntimeError as exc:

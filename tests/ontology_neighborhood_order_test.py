@@ -9,9 +9,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from exact.core.entities.graph import Edge
-from exact.core.entities.ontology import OntologyGraph
-from exact.impl.datasets.pair_adaptive_context import PairAdaptiveContextDataset
+from trace_om.core.entities.graph import Edge
+from trace_om.core.entities.ontology import OntologyGraph
+from trace_om.impl.datasets.pair_adaptive_context import PairAdaptiveContextDataset
 
 
 class _Source:
@@ -117,7 +117,7 @@ def test_ordering_preserves_neighborhood_population_direction_and_cache_isolatio
 
 
 def test_tie_order_correctness_change_invalidates_evidence_schema_2(monkeypatch):
-    from exact.impl.datasets.contextgraph import ContextDataset
+    from trace_om.impl.datasets.contextgraph import ContextDataset
 
     monkeypatch.setattr(ContextDataset, "_cache_fingerprint_payload", lambda self: {})
     dataset = object.__new__(PairAdaptiveContextDataset)

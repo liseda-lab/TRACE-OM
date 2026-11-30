@@ -13,18 +13,18 @@ import pytest
 import sys
 
 pytestmark = pytest.mark.skipif(
-    sys.version_info < (3, 11), reason="Exact Explain requires Python 3.11+ SQLite limits"
+    sys.version_info < (3, 11), reason="TRACE-OM explanation interface requires Python 3.11+ SQLite limits"
 )
 
 
-from exact_inspect.context import (
+from trace_om_inspect.context import (
     OntologyContext,
     build_context_package,
     expression_text,
     prepare_context,
     typed_node,
 )
-from exact_inspect.contracts import (
+from trace_om_inspect.contracts import (
     DomainError,
     EntityRef,
     Page,
@@ -279,7 +279,7 @@ def test_nested_mapping_qualifiers_do_not_escape_policy(tmp_path):
 
 
 def test_imported_predicate_label_and_prepared_generation_packet(tmp_path):
-    from exact_inspect.generation import entity_packet
+    from trace_om_inspect.generation import entity_packet
 
     snapshot = core.load_snapshot(
         b"""Ontology(<urn:r> Import(<urn:i>) Declaration(Class(<urn:A>))
@@ -414,7 +414,7 @@ def test_abrupt_writer_exit_releases_lock_and_rolls_back_only_inflight_chunk(
     program = r"""
 import os, sys
 import pyowl_core as core
-from exact_inspect.context import build_context_package
+from trace_om_inspect.context import build_context_package
 snapshot = core.load_snapshot(b"Ontology(" + b" ".join(("Declaration(Class(<urn:c%d>))" % i).encode() for i in range(10)) + b")")
 count = 0
 def crash():
@@ -461,7 +461,7 @@ def test_structural_hierarchy_respects_source_axiom_category_policy(context):
 
 
 def test_compressed_axiom_detail_streams_losslessly_and_enforces_decoded_budget(context, tmp_path):
-    from exact_inspect.context_semantics import (
+    from trace_om_inspect.context_semantics import (
         decode_payload,
         decoded_chunks,
         encode_payload,
@@ -558,8 +558,8 @@ os._exit(7)
 def test_alignment_eligibility_distinguishes_unknown_explicit_exclusion_and_legacy(
     context, tmp_path
 ):
-    from exact_inspect.context_export import export_policy_context
-    from exact_inspect.contracts import canonical_hash
+    from trace_om_inspect.context_export import export_policy_context
+    from trace_om_inspect.contracts import canonical_hash
 
     unbound, snapshot = context
     # The previous default preparation identity remains compatible with running checkpoints.

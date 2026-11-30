@@ -4,13 +4,13 @@ from pathlib import Path
 
 import pytest
 
-import exact.io.sources as sources_module
-from exact.core.entities.graph import AnnotationValue, Edge
-from exact.core.entities.kinds import EntityKind
-from exact.io.sources import SourceOptionsError, SourceRegistry, infer_format, resolve
-from exact.io.sources.csv_kg import CsvKgSource
-from exact.io.sources.datalog import parse_fact
-from exact.io.sources.rdf import RdfSource
+import trace_om.io.sources as sources_module
+from trace_om.core.entities.graph import AnnotationValue, Edge
+from trace_om.core.entities.kinds import EntityKind
+from trace_om.io.sources import SourceOptionsError, SourceRegistry, infer_format, resolve
+from trace_om.io.sources.csv_kg import CsvKgSource
+from trace_om.io.sources.datalog import parse_fact
+from trace_om.io.sources.rdf import RdfSource
 from tests.knowledge_source_conformance import assert_knowledge_source_conformance
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -158,8 +158,8 @@ def test_source_entry_point_contract(monkeypatch: pytest.MonkeyPatch) -> None:
 
     class EntryPoints(list):
         def select(self, *, group: str):
-            assert group == "exact.sources"
-            return self
+            assert group in {"trace_om.sources", "exact.sources"}
+            return self if group == "trace_om.sources" else EntryPoints()
 
     monkeypatch.setattr(
         sources_module.metadata,
@@ -175,12 +175,12 @@ def test_source_entry_point_contract(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_importing_io_does_not_eagerly_import_rdflib() -> None:
-    code = "import sys; import exact.io; assert 'rdflib' not in sys.modules"
+    code = "import sys; import trace_om.io; assert 'rdflib' not in sys.modules"
     subprocess.run([sys.executable, "-c", code], check=True)
 
 
 def test_importing_ontology_parser_does_not_eagerly_import_rdflib() -> None:
-    code = "import sys; import exact.ontology.parser; assert 'rdflib' not in sys.modules"
+    code = "import sys; import trace_om.ontology.parser; assert 'rdflib' not in sys.modules"
     subprocess.run([sys.executable, "-c", code], check=True)
 
 
@@ -188,7 +188,7 @@ def test_parsing_owl_never_loads_rdflib() -> None:
     code = (
         "import sys; "
         "from pathlib import Path; "
-        "from exact.ontology.parser import parse; "
+        "from trace_om.ontology.parser import parse; "
         f"parse(Path({str(OWL)!r})); "
         "assert 'rdflib' not in sys.modules"
     )

@@ -8,14 +8,14 @@ import pandas as pd
 import pytest
 import torch
 
-from exact.core.entities.kinds import EntityKind
-from exact.impl.datasets import base as base_module
-from exact.impl.datasets.base import BaseAlignmentDataset
-from exact.impl.retrieval import (
+from trace_om.core.entities.kinds import EntityKind
+from trace_om.impl.datasets import base as base_module
+from trace_om.impl.datasets.base import BaseAlignmentDataset
+from trace_om.impl.retrieval import (
     resolve_local_retrieval_artifact,
     retrieval_artifact_requirement,
 )
-from exact.utils.candidate_generation import (
+from trace_om.utils.candidate_generation import (
     adaptive_candidate_count,
     rank_channel_scores,
 )

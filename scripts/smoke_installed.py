@@ -28,9 +28,9 @@ def main():
         "--output", type=Path, help="Optional JSON receipt outside temporary fixtures"
     )
     args = parser.parse_args()
-    import exact
+    import trace_om
 
-    package = Path(exact.__file__).resolve()
+    package = Path(trace_om.__file__).resolve()
     if not package.is_relative_to(Path(sys.prefix).resolve()):
         raise RuntimeError(
             f"Smoke must import the installed artifact inside this environment: {package}"
@@ -42,10 +42,10 @@ def main():
         if k not in {"PYTHONPATH", "OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"}
     }
     environment.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_HUB_DISABLE_TELEMETRY="1")
-    with tempfile.TemporaryDirectory(prefix="exact-installed-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="trace-installed-") as temporary:
         root = Path(temporary)
 
-        def cli(*argv, executable="exact"):
+        def cli(*argv, executable="trace"):
             command = [str(Path(sys.executable).parent / executable), *map(str, argv)]
             result = subprocess.run(
                 command, cwd=root, env=environment, text=True, capture_output=True, timeout=120
@@ -70,13 +70,13 @@ def main():
             "run",
         ):
             cli(command, "--help")
-        for executable in ("exact-eval", "bioml-eval"):
+        for executable in ("trace-eval", "bioml-eval"):
             cli("--help", executable=executable)
         config = root / "config.yaml"
         cli("config", "default", "-o", config)
         migrated = root / "migrated.yaml"
         cli("config", "migrate", config, "-o", migrated)
-        from exact.core.entities.configs.config import ConfigModel
+        from trace_om.core.entities.configs.config import ConfigModel
 
         assert (
             ConfigModel.load_config(config).model_dump()
@@ -90,10 +90,10 @@ def main():
         refs.write_text(
             "SrcEntity\tTgtEntity\tScore\nurn:s:a\turn:t:a\t1.0\nurn:s:b\turn:t:b\t1.0\n"
         )
-        for executable in ("exact-eval", "bioml-eval"):
+        for executable in ("trace-eval", "bioml-eval"):
             cli("-a", refs, "-f", refs, "-o", root / executable, "-e", executable=executable)
         cli("eval", "-a", refs, "-f", refs, "-o", root / "unified-eval", "-e")
-        from exact.runs import ExplanationStore, RunLayout, RunManifest, refresh_manifest
+        from trace_om.runs import ExplanationStore, RunLayout, RunManifest, refresh_manifest
 
         layout = RunLayout.create(root / "run")
         ExplanationStore(layout.explanations_dir, run_id="smoke").append(
@@ -207,7 +207,7 @@ def main():
             "--output",
             root / "decisions",
         )
-        from exact.decisions import run
+        from trace_om.decisions import run
 
         class FakeEngine:
             def predict(self, payload):
@@ -240,7 +240,7 @@ def main():
         # The installed fitting commands operate on tiny explicit-label fixtures.
         import numpy as np
         import pandas as pd
-        from exact.acceptance.features import RAW
+        from trace_om.acceptance.features import RAW
 
         rng = np.random.default_rng(9)
         rows = []
@@ -360,7 +360,7 @@ def main():
         )
         receipt = {
             "status": "passed",
-            "version": version("Exact-OM"),
+            "version": version("TRACE-OM"),
             "installed_package": str(package),
             "commands": commands,
             "provider_calls": 0,

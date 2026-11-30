@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
-from exact.core.contracts.knowledge import KnowledgeSource
-from exact.core.entities.graph import AnnotationValue, Edge
-from exact.core.entities.kinds import EntityKind
+from trace_om.core.contracts.knowledge import KnowledgeSource
+from trace_om.core.entities.graph import AnnotationValue, Edge
+from trace_om.core.entities.kinds import EntityKind
 
 
 def assert_knowledge_source_conformance(source: KnowledgeSource) -> None:

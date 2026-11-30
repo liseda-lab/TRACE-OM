@@ -5,10 +5,10 @@ import math
 import pandas as pd
 import pytest
 
-from exact.core.entities.mappings.entity import EntityMapping
-from exact.impl.extraction import extract_global_alignment
-from exact.impl.models.selector import CandidateSetSelector
-from exact.impl.models.selector.calibration_helpers import (
+from trace_om.core.entities.mappings.entity import EntityMapping
+from trace_om.impl.extraction import extract_global_alignment
+from trace_om.impl.models.selector import CandidateSetSelector
+from trace_om.impl.models.selector.calibration_helpers import (
     brier_score,
     expected_calibration_error,
     fit_isotonic_calibrator,
@@ -17,13 +17,13 @@ from exact.impl.models.selector.calibration_helpers import (
     otsu_threshold,
     score_calibrator_from_dict,
 )
-from exact.impl.models.selector.llm_gate import (
+from trace_om.impl.models.selector.llm_gate import (
     analytical_oracle_ceiling,
     fit_forced_sample_artifact,
     fit_quantile_gate_artifact,
 )
-from exact.impl.models.selector.nil_ranking import joint_nil_distribution
-from exact.impl.models.semantic_llm import (
+from trace_om.impl.models.selector.nil_ranking import joint_nil_distribution
+from trace_om.impl.models.semantic_llm import (
     LISTWISE_NONE_KEY,
     aggregate_listwise_call_probabilities,
     build_listwise_call_plan,

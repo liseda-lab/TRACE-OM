@@ -4,10 +4,10 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from exact.io.relations import predict_relations
-from exact.io.sources.csv_kg import CsvKgSource
-from exact.io.writers import write
-from exact.io.writers.typed_tsv import TYPED_RELATIONS
+from trace_om.io.relations import predict_relations
+from trace_om.io.sources.csv_kg import CsvKgSource
+from trace_om.io.writers import write
+from trace_om.io.writers.typed_tsv import TYPED_RELATIONS
 
 FIXTURE = Path(__file__).parent / "fixtures" / "kg_csv"
 BASE = "http://example.org/kg/"
@@ -167,7 +167,7 @@ def test_semantic_timeout_abstains_remaining_rows_without_escaping(
 
     ticks = iter([0.0, 61.0])
     monkeypatch.setattr(
-        "exact.io.relations.time.monotonic",
+        "trace_om.io.relations.time.monotonic",
         lambda: next(ticks, 61.0),
     )
     typed = predict_relations(

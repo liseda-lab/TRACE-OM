@@ -9,19 +9,19 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-import exact_inspect
-import exact
-from exact_inspect.app import create_app, resolve_frontend_dir
-from exact_inspect.cli import main
-from exact_inspect.settings import InspectSettings
+import trace_om_inspect
+import trace_om
+from trace_om_inspect.app import create_app, resolve_frontend_dir
+from trace_om_inspect.cli import main
+from trace_om_inspect.settings import InspectSettings
 
 
 def run():
-    package = Path(exact_inspect.__file__).resolve().parent
+    package = Path(trace_om_inspect.__file__).resolve().parent
     if "site-packages" not in package.parts:
         raise RuntimeError(f"Expected an installed package, got {package}")
-    assert Path(exact.__file__).resolve().parent.parent == package.parent
-    with tempfile.TemporaryDirectory(prefix="exact-inspect-installed-") as temporary:
+    assert Path(trace_om.__file__).resolve().parent.parent == package.parent
+    with tempfile.TemporaryDirectory(prefix="trace-inspect-installed-") as temporary:
         root = Path(temporary)
         for side in ("source", "target"):
             (root / (side + ".ofn")).write_text(
@@ -54,7 +54,7 @@ def run():
             for page in ("/", "/browse/", "/library/"):
                 response = client.get(page)
                 assert response.status_code == 200, (page, response.text)
-                assert "Exact Explain" in response.text
+                assert "TRACE-OM explanation interface" in response.text
                 assert "script-src 'self' 'sha256-" in response.headers["Content-Security-Policy"]
             for page in ("/admin/", "/participate/", "/legacy/", "/api/v1/study/state"):
                 assert client.get(page).status_code == 404
@@ -68,4 +68,4 @@ def run():
 
 if __name__ == "__main__":
     run()
-    print(json.dumps({"status": "passed", "package": exact_inspect.__file__}))
+    print(json.dumps({"status": "passed", "package": trace_om_inspect.__file__}))

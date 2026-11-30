@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from exact.impl.models.selector.nil_head import (
+from trace_om.impl.models.selector.nil_head import (
     fit_nil_artifact,
     nil_metrics,
     remove_development_positives,
@@ -35,7 +35,7 @@ def task():
 
 
 def test_natural_nil_fit_is_grouped_and_excludes_unknowns(tmp_path, monkeypatch):
-    import exact.impl.models.selector.nil_head as module
+    import trace_om.impl.models.selector.nil_head as module
 
     frame, labels, reference = task()
     application = {

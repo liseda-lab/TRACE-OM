@@ -6,10 +6,10 @@ from pathlib import Path
 import pandas as pd
 import torch
 
-from exact.core.entities.kinds import EntityKind
-from exact.impl.datasets.pair_adaptive_context import PairAdaptiveContextDataset
-from exact.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
-from exact.impl.trainer import SemanticAlignmentRunner
+from trace_om.core.entities.kinds import EntityKind
+from trace_om.impl.datasets.pair_adaptive_context import PairAdaptiveContextDataset
+from trace_om.impl.models.pair_adaptive_scorer import PairAdaptiveSemanticScorer
+from trace_om.impl.trainer import SemanticAlignmentRunner
 
 FIXTURES = Path(__file__).parent / "fixtures" / "ontologies"
 SOURCE_PATH = FIXTURES / "mini_src.owl"

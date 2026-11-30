@@ -27,7 +27,7 @@ export function orderCandidates(items: Candidate[]): { ordered: Candidate[]; bas
 export function orderDescription(basis: OrderBasis): string {
   switch (basis) {
     case "joint_rank":
-      return "In Exact's recorded candidate order";
+      return "In TRACE-OM's recorded candidate order";
     case "retrieval_rank":
       return "In recorded retrieval order";
     case "ranking_score":
