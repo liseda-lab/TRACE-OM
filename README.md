@@ -36,12 +36,8 @@ The run contains an alignment and its supporting evidence. To see why a pair was
 
 ## Citation
 
-For the matcher, Bio-ML 2026 experiments and the expert study of the explanation interface, cite the current submission:
+This system is currently under submission:
 
 > Pedro Giesteira Cotovio, Ernesto Jiménez-Ruiz and Cátia Pesquita. *Auditable Ontology Alignment for Clinical Data Integration*. Manuscript submitted to PVLDB, 2026.
-
-TRACE-OM builds on EXACT-OM. The original public implementation and the changes that led to this repository are available in [EXACT-OM pull request #2](https://github.com/liseda-lab/Exact-OM/pull/2). For the original method and its expert validation, cite:
-
-> Pedro Giesteira Cotovio, Susana Nunes, Ernesto Jiménez-Ruiz and Cátia Pesquita. *Interpretable Context-Aware Models Improve Expert Validation in Ontology Matching*. The Semantic Web (ESWC 2026), pp. 234–257. [DOI](https://doi.org/10.1007/978-3-032-25156-5_13)
 
 TRACE-OM is distributed under the [Apache License 2.0](LICENSE). Ontologies and pretrained models have their own licenses.
