@@ -2,7 +2,7 @@
 
 TRACE-OM aligns the classes of two ontologies and records the evidence behind each proposed correspondence. It compares labels, definitions, and the classes and properties around each candidate. When several candidates receive similar scores, a small open-weight language model, Elephant-1, can assess their equivalence from the same evidence.
 
-TRACE-OM supports two matching tasks. **Full alignment** starts with two ontologies, retrieves candidate classes and selects a one-to-one set of correspondences. **Ranking** starts with a list of candidates for each source and returns that list in order of preference. The [explanation interface](docs/local-tool.md) opens a saved run in a browser so that a reviewer can inspect both classes, follow their hierarchies and examine the evidence behind a decision. A [hosted demo](https://exact-explain.lasige.di.fc.ul.pt/) is available for exploring prepared examples.
+TRACE-OM supports two matching tasks. **Full alignment** starts with two ontologies, retrieves candidate classes and selects a one-to-one set of correspondences. **Ranking** starts with a list of candidates for each source and returns that list in order of preference. The [explanation interface](docs/local-tool.md) opens a saved run in a browser so that a reviewer can inspect both classes, follow their hierarchies and examine the evidence behind a decision. A [hosted demo](https://trace-explain.lasige.di.fc.ul.pt/) is available for exploring prepared examples.
 
 ## Try a small alignment
 
