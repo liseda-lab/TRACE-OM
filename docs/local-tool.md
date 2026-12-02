@@ -1,6 +1,6 @@
 # TRACE-OM explanation interface
 
-The TRACE-OM explanation interface opens a saved alignment or ranking in a local browser. **Compare** shows a source, its candidate targets and the evidence behind their scores. **Browse** follows classes through the ontology hierarchy. **Library** imports and manages portable inspection bundles. The [hosted demo](https://exact-explain.lasige.di.fc.ul.pt/) offers prepared examples. Use the local app to open your own data.
+The TRACE-OM explanation interface opens a saved alignment or ranking in a local browser. **Compare** shows a source, its candidate targets and the evidence behind their scores. **Browse** follows classes through the ontology hierarchy. **Library** imports and manages portable inspection bundles. The [hosted demo](https://trace-explain.lasige.di.fc.ul.pt/) offers prepared examples. Use the local app to open your own data.
 
 ## Install the explanation interface
 
